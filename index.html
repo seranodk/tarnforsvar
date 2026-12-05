@@ -32,11 +32,14 @@ button:disabled{opacity:.45}
 .shop.sel{border-color:#ffd54a;background:#58693f}
 .shop.no{opacity:.5}
 .info{flex:1 1 100%;display:flex;align-items:center;font-size:13px;line-height:1.25;padding-left:4px}
-#ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#10150ef2;padding:20px;text-align:center}
+#ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;gap:12px;background:#10150ef2;padding:20px;text-align:center}
 #ov h1{margin:0;font-size:34px}
 #ov p{margin:0;opacity:.85}
 .map{width:min(330px,88vw);display:flex;align-items:center;gap:12px;background:#3d4a33;font-size:18px;text-align:left}
 .map small{display:block;opacity:.7;font-weight:500;font-size:13px}
+.map.lock{background:#2a3024;color:#8a9180}
+.map .stars{margin-left:auto;font-size:17px;letter-spacing:1px;color:#f4c430;white-space:nowrap}
+.map .stars i{color:#fff3;font-style:normal}
 #back{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;font-size:13px;padding:8px 10px}
 #ver{position:absolute;bottom:calc(10px + env(safe-area-inset-bottom));font-size:12px;opacity:.5}
 </style>
@@ -53,7 +56,7 @@ button:disabled{opacity:.45}
 
 <script>
 'use strict';
-const VERSION='0.6';
+const VERSION='0.7';
 const CS=40,MAXWAVE=20,SPD=1.25;let COLS=15,ROWS=22,W=600,H=880;
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const DPR=Math.min(window.devicePixelRatio||1,3);
@@ -81,7 +84,31 @@ const MAPS=[
  {id:'kryds',name:'Vejkrydset',emoji:'🌉',cols:15,rows:22,paths:[
   [[-1,4],[4,4],[4,11],[10,11],[10,18],[7,18],[7,22]],
   [[15,4],[10,4],[10,11],[4,11],[4,18],[7,18],[7,22]],
-  [[7,-1],[7,7],[1,7],[1,15],[7,15],[7,22]]]}
+  [[7,-1],[7,7],[1,7],[1,15],[7,15],[7,22]]]},
+ {id:'normandiet',name:'Normandiet',emoji:'🌊',cols:17,rows:24,hpk:1,gold:420,req:'kryds',
+  theme:{g:['#cdbd8e','#c6b585'],p:['#8e7d5a','#867553'],dot:'rgba(90,70,30,.14)'},
+  pool:[['soldat',1,6],['motor',2,3],['fald',2,3],['jeep',3,3],['stuka',4,3],['halv',5,3],['panzer',7,3],['bombe',8,2.5],['tiger',12,2]],
+  paths:[
+  [[-1,3],[13,3],[13,8],[3,8],[3,13],[13,13],[13,18],[8,18],[8,24]],
+  [[17,6],[13,6],[13,13],[13,18],[8,18],[8,24]],
+  [[-1,11],[3,11],[3,13],[13,13],[13,18],[8,18],[8,24]],
+  [[-1,3],[13,3],[13,13],[13,18],[8,18],[8,24]]]},
+ {id:'ruinbyen',name:'Ruinbyen',emoji:'🏚️',cols:15,rows:24,hpk:1.05,gold:420,req:'normandiet',
+  theme:{g:['#6f6c64','#67645d'],p:['#4a4843','#45433e'],dot:'rgba(0,0,0,.16)',ruins:true},
+  paths:[
+  [[3,-1],[3,3],[11,3],[11,9],[3,9],[3,15],[7,15],[7,24]],
+  [[11,-1],[11,3],[11,9],[11,15],[7,15],[7,24]],
+  [[3,-1],[3,3],[3,9],[3,15],[7,15],[7,24]],
+  [[-1,12],[3,12],[3,15],[7,15],[7,24]],
+  [[15,12],[11,12],[11,15],[7,15],[7,24]]]},
+ {id:'vinter',name:'Vinteroffensiven',emoji:'❄️',cols:15,rows:26,hpk:1.1,gold:450,req:'ruinbyen',
+  theme:{g:['#dfe8ee','#d6e1e9'],p:['#9aa5ac','#939ea6'],dot:'rgba(90,120,150,.15)',snow:true},
+  pool:[['soldat',1,6],['motor',2,2.5],['jeep',3,3],['halv',4,3],['fald',5,2],['panzer',5,3.5],['stuka',7,2],['bombe',10,1.5],['tiger',9,3]],
+  paths:[
+  [[-1,2],[6,2],[6,7],[12,7],[12,12],[3,12],[3,17],[10,17],[10,21],[7,21],[7,26]],
+  [[15,5],[12,5],[12,12],[3,12],[3,17],[10,17],[10,21],[7,21],[7,26]],
+  [[-1,15],[3,15],[3,17],[10,17],[10,21],[7,21],[7,26]],
+  [[-1,2],[6,2],[6,17],[10,17],[10,21],[7,21],[7,26]]]}
 ];
 
 /* ---------- Forsvar ----------
@@ -132,19 +159,24 @@ function buildBlocked(){const m=new Map();
  return m;}
 function best(id){try{return +localStorage.getItem('tf2_best_'+id)||0}catch(e){return 0}}
 function saveBest(id,w){try{if(w>best(id))localStorage.setItem('tf2_best_'+id,w)}catch(e){}}
+function starsOf(id){try{const v=+localStorage.getItem('tf2_star_'+id)||0;return v||(best(id)>=MAXWAVE?1:0);}catch(e){return 0}}
+function saveStars(id,n){try{if(n>starsOf(id))localStorage.setItem('tf2_star_'+id,n)}catch(e){}}
+function unlocked(m){return !m.req||starsOf(m.req)>0;}
+function starCount(l){return l>=15?3:l>=8?2:1;}
+function starHtml(n){return '★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';}
 
 function newGame(m){
  map=m;COLS=m.cols;ROWS=m.rows;W=COLS*CS;H=ROWS*CS;cam.x=W/2;cam.y=0;cam.z=.75;pathCells=buildPathCells(m);blocked=buildBlocked();pts=m.paths.map(p=>p.map(([c,r])=>[(c+.5)*CS,(r+.5)*CS]));
  entries=[];for(const p of m.paths){const k=p[0][0]+','+p[0][1];if(!entries.some(e=>e.k===k)){const dx=Math.sign(p[1][0]-p[0][0]),dy=Math.sign(p[1][1]-p[0][1]);entries.push({k,c:p[0][0],r:p[0][1],dx,dy,hd:dirIdx(dx,dy)});}}
  exits=new Set(m.paths.map(p=>p[p.length-1][0]+','+p[p.length-1][1]));const ex=m.paths[0][m.paths[0].length-1];exitCell={c:ex[0],r:ex[1]};
- towers=[];enemies=[];shots=[];fx=[];gold=380;lives=20;wave=0;spawnList=[];spawnT=0;hpm=1;waveActive=false;speed=1;paused=false;sel=null;shop='mg';hov=null;spawnIdx=0;time=0;
+ towers=[];enemies=[];shots=[];fx=[];gold=m.gold||380;lives=20;wave=0;spawnList=[];spawnT=0;hpm=1;waveActive=false;speed=1;paused=false;sel=null;shop='mg';hov=null;spawnIdx=0;time=0;
  recalcField();fieldT=.5;upcoming=makeWave(1);
  state='play';hideOv();hud();setPanel();updStart();fit();$('pause').textContent='⏸';$('speed').textContent='⏩ ×1';
 }
 
 /* ---------- Bølger ---------- */
 function makeWave(n){
- const pool=POOL.filter(p=>n>=p[1]).map(p=>[p[0],p[0]==='soldat'?Math.max(1,p[2]-n/3):p[2]]);
+ const pool=(map.pool||POOL).filter(p=>n>=p[1]).map(p=>[p[0],p[0]==='soldat'?Math.max(1,p[2]-n/3):p[2]]);
  const tot=pool.reduce((a,p)=>a+p[1],0);const list=[];const cnt=6+Math.floor(n*1.5);
  const en=()=>Math.floor(Math.random()*entries.length);
  for(let i=0;i<cnt;i++){let r=Math.random()*tot;for(const p of pool){r-=p[1];if(r<=0){list.push({ty:p[0],en:en()});break;}}}
@@ -154,7 +186,7 @@ function makeWave(n){
 }
 function startWave(){
  if(state!=='play'||spawnList.length||wave>=MAXWAVE)return;
- wave++;spawnList=upcoming||makeWave(wave);upcoming=wave<MAXWAVE?makeWave(wave+1):null;hpm=Math.pow(1.075,wave-1);waveActive=true;spawnT=0;hud();updStart();
+ wave++;spawnList=upcoming||makeWave(wave);upcoming=wave<MAXWAVE?makeWave(wave+1):null;hpm=Math.pow(1.075,wave-1)*(map.hpk||1);waveActive=true;spawnT=0;hud();updStart();
 }
 
 /* ---------- Opdatering ---------- */
@@ -257,9 +289,11 @@ function update(dt){
 /* ---------- Slut ---------- */
 function end(win){
  state='over';saveBest(map.id,win?MAXWAVE:wave);play(win?'vinde':'tabt');
- showOv(`<h1>${win?'🏆 Sejr!':'💀 Hovedkvarteret faldt'}</h1><p>${win?'Du holdt stand i alle '+MAXWAVE+' bølger!':'Du nåede bølge '+wave+' af '+MAXWAVE+'.'}</p>
- <button class="btn map" id="again" style="justify-content:center">Spil igen</button><button class="btn map" id="tomenu" style="justify-content:center">Menu</button>`);
- $('again').onclick=()=>newGame(map);$('tomenu').onclick=showMenu;
+ const st=win?starCount(lives):0;if(win)saveStars(map.id,st);
+ const ni=MAPS.indexOf(map)+1,nx=win&&MAPS.find(m=>m.req===map.id);
+ showOv(`<h1>${win?'🏆 Sejr!':'💀 Hovedkvarteret faldt'}</h1>${win?`<div style="font-size:40px;color:#f4c430;letter-spacing:4px" class="stars">${starHtml(st)}</div>`:''}<p>${win?'Du holdt stand i alle '+MAXWAVE+' bølger med '+lives+' liv tilbage.':'Du nåede bølge '+wave+' af '+MAXWAVE+'.'}</p>
+ ${nx?`<button class="btn map" id="nextmap" style="justify-content:center;background:#b5651d">▶ Næste bane: ${nx.name}</button>`:''}<button class="btn map" id="again" style="justify-content:center">Spil igen</button><button class="btn map" id="tomenu" style="justify-content:center">Menu</button>`);
+ $('again').onclick=()=>newGame(map);$('tomenu').onclick=showMenu;if(nx)$('nextmap').onclick=()=>newGame(nx);
 }
 
 /* ---------- Tegning ---------- */
@@ -684,9 +718,9 @@ function draw(){
  if(!map)return;
  const kz=DPR*cam.z;ctx.setTransform(kz,0,0,kz,(cw/2-cam.x*cam.z)*DPR,(ch/2-cam.y*cam.z)*DPR);
  const c0=Math.max(0,Math.floor((cam.x-cw/2/cam.z)/CS)),c1=Math.min(COLS-1,Math.ceil((cam.x+cw/2/cam.z)/CS)),r0=Math.max(0,Math.floor((cam.y-ch/2/cam.z)/CS)),r1=Math.min(ROWS-1,Math.ceil((cam.y+ch/2/cam.z)/CS));
- for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const p=pathCells.has(c+','+r);ctx.fillStyle=p?((r+c)%2?'#a58a63':'#9d835d'):((r+c)%2?'#74804c':'#6e7a47');ctx.fillRect(c*CS,r*CS,CS,CS);
-  if(!p&&hash(c,r)%6===0){ctx.fillStyle='rgba(0,0,0,.13)';ctx.beginPath();ctx.ellipse(c*CS+10+hash(r,c)%20,r*CS+12+hash(c,c+r)%16,9,5,0,0,7);ctx.fill();}}
- ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=4;ctx.strokeRect(0,0,W,H);drawMarkers();if((shop&&TT[shop].kind==='barrier'&&!sel)||(sel&&TT[sel.k].kind==='barrier'))drawRoutes();for(const [k2,v2] of blocked){const [bc,br]=k2.split(',').map(Number);if(bc>=c0&&bc<=c1&&br>=r0&&br<=r1)drawTree(ctx,bc*CS+CS/2,br*CS+CS/2,v2);}
+ for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const p=pathCells.has(c+','+r);const th=map.theme,ck=(r+c)%2;ctx.fillStyle=th?(p?th.p[ck]:th.g[ck]):p?(ck?'#a58a63':'#9d835d'):(ck?'#74804c':'#6e7a47');ctx.fillRect(c*CS,r*CS,CS,CS);
+  if(!p&&hash(c,r)%6===0){ctx.fillStyle=th?th.dot:'rgba(0,0,0,.13)';ctx.beginPath();ctx.ellipse(c*CS+10+hash(r,c)%20,r*CS+12+hash(c,c+r)%16,9,5,0,0,7);ctx.fill();}}
+ ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=4;ctx.strokeRect(0,0,W,H);drawMarkers();if((shop&&TT[shop].kind==='barrier'&&!sel)||(sel&&TT[sel.k].kind==='barrier'))drawRoutes();for(const [k2,v2] of blocked){const [bc,br]=k2.split(',').map(Number);if(bc>=c0&&bc<=c1&&br>=r0&&br<=r1){const th=map.theme,vv=th&&th.ruins?3+v2%2:v2;drawTree(ctx,bc*CS+CS/2,br*CS+CS/2,vv);if(th&&th.snow&&vv<3){ctx.fillStyle='rgba(255,255,255,.62)';ctx.beginPath();ctx.ellipse(bc*CS+CS/2-2,br*CS+CS/2-4,10,6.5,-.3,0,7);ctx.fill();}}}
  ctx.textAlign='center';ctx.textBaseline='middle';
  if(sel){const d=TT[sel.k];ctx.fillStyle='rgba(255,255,255,.22)';ctx.beginPath();ctx.arc(sel.x,sel.y,d.rng*CS*RM[sel.lvl],0,7);ctx.fill();}
  else if(shop&&hov&&hov.c>=0&&hov.c<COLS&&hov.r>=0&&hov.r<ROWS&&!towerAt(hov.c,hov.r)&&!blocked.has(hov.c+','+hov.r)&&!!TT[shop].path===pathCells.has(hov.c+','+hov.r)&&TT[shop].rng){ctx.fillStyle='rgba(255,255,255,.18)';ctx.beginPath();ctx.arc((hov.c+.5)*CS,(hov.r+.5)*CS,TT[shop].rng*CS,0,7);ctx.fill();}
@@ -751,9 +785,9 @@ function showOv(h){const o=$('ov');o.innerHTML=h;o.style.display='flex';}
 function hideOv(){$('ov').style.display='none';}
 function showMenu(){
  state='menu';map=null;
- showOv(`<a id="back" class="btn" href="https://seranodk.github.io/">Tilbage til spillehallen</a><h1>🎖️ Tårnforsvar</h1><p>Anden verdenskrig. Hold stand med 10 slags forsvar<br>mod soldater, kampvogne og fly!</p>`+
- MAPS.map((m,i)=>`<button class="btn map" data-i="${i}"><span style="font-size:30px">${m.emoji}</span><span>${m.name}<small>Bedste: bølge ${best(m.id)}/${MAXWAVE}</small></span></button>`).join('')+`<div id="ver">v${VERSION}</div>`);
- document.querySelectorAll('#ov .map[data-i]').forEach(b=>b.onclick=()=>newGame(MAPS[+b.dataset.i]));
+ showOv(`<a id="back" class="btn" href="https://seranodk.github.io/">Tilbage til spillehallen</a><h1>🎖️ Tårnforsvar</h1><p>Anden verdenskrig. Hold stand med 12 slags forsvar<br>mod soldater, kampvogne og fly!</p>`+
+ MAPS.map((m,i)=>{const lk=!unlocked(m),pre=lk&&MAPS.find(x=>x.id===m.req);return `<button class="btn map${lk?' lock':''}" data-i="${i}"><span style="font-size:30px">${lk?'🔒':m.emoji}</span><span>${m.name}<small>${lk?'Klar '+pre.name+' for at låse op':'Bedste: bølge '+best(m.id)+'/'+MAXWAVE}</small></span>${lk?'':`<span class="stars">${starHtml(starsOf(m.id))}</span>`}</button>`;}).join('')+`<div id="ver">v${VERSION}</div>`);
+ document.querySelectorAll('#ov .map[data-i]').forEach(b=>b.onclick=()=>{const m=MAPS[+b.dataset.i];if(unlocked(m))newGame(m);});
 }
 
 /* ---------- Input ---------- */
