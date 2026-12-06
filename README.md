@@ -15,6 +15,7 @@ Spillet bruger kun rigtige optagelser. Læg mp3-filer i mappen `sounds/` med dis
 Mangler en fil, er der bare stille. Der er ingen syntetiske lyde.
 
 ## Versioner
+- v1.1: træk et forsvar fra menuen ned på banen (rækkevidde og styrke vises under trækket, grøn/rød felt), Fortryd-knap efter køb (6 sek., fuld refusion), tydeligere markering af valgt tårn, liv vises som xx/20 øverst og basens tekst og bjælke er fjernet
 - v1.0.3: toppen er samlet i én linje: liv og guld til venstre, bølgetal og kommende fjender ved siden af, så der er mere plads til banen
 - v1.0.2: banenavne er nu stednavnene med årstal på linjen under (Sedan hedder nu Frankrig, Luftkrig hedder England)
 - v1.0.1: mere sigende banenavne, med sted og år på linjen under
