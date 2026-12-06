@@ -8,11 +8,11 @@
 <title>Tårnforsvar</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-html,body{margin:0;height:100%;background:#1c2218;overflow:hidden;touch-action:none;overscroll-behavior:none;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;color:#fff}
+html,body{margin:0;height:100%;background:#1c2218;overflow:hidden;overscroll-behavior:none;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;color:#fff}
 #app{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 #hud{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 10px;font-weight:800;font-size:16px}
 #hud span{white-space:nowrap}
-#stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#stage{touch-action:none;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 canvas{display:block;width:100%;height:100%;touch-action:none}
 #ctrl{display:flex;gap:6px;padding:5px 8px 0}
 button,.btn{font:inherit;border:0;border-radius:11px;color:#fff;background:#3d4a33;padding:9px 12px;font-weight:700;font-size:15px;touch-action:manipulation;text-decoration:none;text-align:center}
@@ -41,9 +41,14 @@ button:disabled{opacity:.45}
 .shop.sel{border-color:#ffd54a;background:#58693f}
 .shop.no{opacity:.5}
 .info{flex:1 1 100%;display:flex;align-items:center;font-size:13px;line-height:1.25;padding-left:4px}
-#ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;gap:12px;background:#10150ef2;padding:56px 20px 36px;text-align:center}
-#ov h1{margin:0;font-size:34px}
-#ov p{margin:0;opacity:.85}
+#ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;gap:8px;background:#10150ef2;padding:46px 12px 14px;text-align:center}
+#mgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(440px,100%)}
+#mgrid .map{width:auto;padding:7px 8px;gap:7px;font-size:13.5px;line-height:1.15;border-radius:10px}
+#mgrid .map small{font-size:10.5px;margin-top:1px}
+#mgrid .map .stars{margin-left:0;display:block;font-size:12px;letter-spacing:0;margin-top:1px}
+#mgrid .map .em{font-size:22px}
+#ov h1{margin:0;font-size:26px}
+#ov p{margin:0;opacity:.85;font-size:13px;line-height:1.3}
 .map{width:min(330px,88vw);display:flex;align-items:center;gap:12px;background:#3d4a33;font-size:18px;text-align:left}
 .map small{display:block;opacity:.7;font-weight:500;font-size:13px}
 .map.lock{background:#2a3024;color:#8a9180}
@@ -65,7 +70,7 @@ button:disabled{opacity:.45}
 
 <script>
 'use strict';
-const VERSION='0.9.3';
+const VERSION='1.0';
 const CS=40,MAXWAVE=20,SPD=1.25,BASEH=60,LIVES0=20;let COLS=15,ROWS=22,W=600,H=880+BASEH,baseHit=0,baseAmt=0;
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const DPR=Math.min(window.devicePixelRatio||1,3);
@@ -82,19 +87,23 @@ function play(n){try{const a=SND[n];if(a){a.currentTime=0;const p=a.play();if(p&
 
 /* ---------- Baner ---------- */
 const MAPS=[
- {id:'landevej',name:'Sønderjylland, 9. april 1940',diff:'Let',emoji:'🛣️',cols:15,rows:22,paths:[
+ {id:'kursk',name:'Kursk',when:'Juli 1943',diff:'Svær',emoji:'🌾',cols:15,rows:22,
+  hpk:1.05,gold:440,theme:{g:['#9aa65a','#949f56'],p:['#8a7a58','#847452'],dot:'rgba(60,50,20,.14)'},pool:[['soldat',1,3],['jeep',2,3],['halv',3,3],['panzer',4,5],['tiger',6,4],['stuka',6,2],['bombe',10,1.5]],
+  paths:[
   [[-1,2],[12,2],[12,6],[2,6],[2,10],[12,10],[12,14],[2,14],[2,18],[7,18],[7,22]],
   [[-1,2],[12,2],[12,6],[12,10],[12,14],[2,14],[2,18],[7,18],[7,22]]]},
- {id:'ardenner',name:'Sedan, maj 1940',diff:'Middel',emoji:'🌲',cols:15,rows:22,paths:[
+ {id:'sedan',name:'Sedan',when:'Maj 1940',diff:'Middel',emoji:'🌲',cols:15,rows:22,paths:[
   [[3,-1],[3,6],[7,6],[7,12],[7,16],[2,16],[2,20],[7,20],[7,22]],
   [[3,-1],[3,6],[7,6],[7,12],[7,16],[12,16],[12,20],[7,20],[7,22]],
   [[15,4],[11,4],[11,12],[7,12],[7,16],[2,16],[2,20],[7,20],[7,22]],
   [[15,4],[11,4],[11,12],[7,12],[7,16],[12,16],[12,20],[7,20],[7,22]]]},
- {id:'kryds',name:'Arras, maj 1940',diff:'Middel',emoji:'🌉',cols:15,rows:22,paths:[
+ {id:'stalingrad',name:'Stalingrad',when:'1942–43',diff:'Svær',emoji:'🏭',cols:15,rows:22,
+  hpk:1.1,gold:440,theme:{g:['#6f6c64','#67645d'],p:['#4a4843','#45433e'],dot:'rgba(0,0,0,.16)',ruins:true},pool:[['soldat',1,6],['motor',2,2],['jeep',3,2],['halv',3,3],['panzer',5,4],['stuka',6,2],['tiger',8,3],['bombe',11,1.5]],
+  paths:[
   [[-1,4],[4,4],[4,11],[10,11],[10,18],[7,18],[7,22]],
   [[15,4],[10,4],[10,11],[4,11],[4,18],[7,18],[7,22]],
   [[7,-1],[7,7],[1,7],[1,15],[7,15],[7,22]]]},
- {id:'normandiet',name:'Dunkerque, juni 1940',diff:'Middel',emoji:'🌊',cols:17,rows:24,hpk:1,gold:420,
+ {id:'dunkerque',name:'Dunkerque',when:'Juni 1940',diff:'Middel',emoji:'🌊',cols:17,rows:24,hpk:1,gold:420,
   theme:{g:['#cdbd8e','#c6b585'],p:['#8e7d5a','#867553'],dot:'rgba(90,70,30,.14)'},
   pool:[['soldat',1,6],['motor',2,3],['fald',2,3],['jeep',3,3],['stuka',4,3],['halv',5,3],['panzer',7,3],['bombe',8,2.5],['tiger',12,2]],
   paths:[
@@ -102,7 +111,7 @@ const MAPS=[
   [[17,6],[13,6],[13,13],[13,18],[8,18],[8,24]],
   [[-1,11],[3,11],[3,13],[13,13],[13,18],[8,18],[8,24]],
   [[-1,3],[13,3],[13,13],[13,18],[8,18],[8,24]]]},
- {id:'ruinbyen',name:'Warszawa, sep. 1939',diff:'Middel',emoji:'🏚️',cols:15,rows:24,hpk:1.05,gold:420,
+ {id:'warszawa',name:'Warszawa',when:'Sep. 1939',diff:'Middel',emoji:'🏚️',cols:15,rows:24,hpk:1.05,gold:420,
   theme:{g:['#6f6c64','#67645d'],p:['#4a4843','#45433e'],dot:'rgba(0,0,0,.16)',ruins:true},
   paths:[
   [[3,-1],[3,3],[11,3],[11,9],[3,9],[3,15],[7,15],[7,24]],
@@ -110,7 +119,7 @@ const MAPS=[
   [[3,-1],[3,3],[3,9],[3,15],[7,15],[7,24]],
   [[-1,12],[3,12],[3,15],[7,15],[7,24]],
   [[15,12],[11,12],[11,15],[7,15],[7,24]]]},
- {id:'vinter',name:'Narvik, april 1940',diff:'Svær',emoji:'❄️',cols:15,rows:26,hpk:1.1,gold:450,
+ {id:'moskva',name:'Moskva',when:'Dec. 1941',diff:'Svær',emoji:'❄️',cols:15,rows:26,hpk:1.1,gold:450,
   theme:{g:['#dfe8ee','#d6e1e9'],p:['#9aa5ac','#939ea6'],dot:'rgba(90,120,150,.15)',snow:true},
   pool:[['soldat',1,6],['motor',2,2.5],['jeep',3,3],['halv',4,3],['fald',5,2],['panzer',5,3.5],['stuka',7,2],['bombe',10,1.5],['tiger',9,3]],
   paths:[
@@ -118,36 +127,34 @@ const MAPS=[
   [[15,5],[12,5],[12,12],[3,12],[3,17],[10,17],[10,21],[7,21],[7,26]],
   [[-1,15],[3,15],[3,17],[10,17],[10,21],[7,21],[7,26]],
   [[-1,2],[6,2],[6,17],[10,17],[10,21],[7,21],[7,26]]]},
- {id:'westerplatte',name:'Westerplatte, sep. 1939',diff:'Let',emoji:'⚓',cols:15,rows:22,hpk:.95,gold:400,
-  theme:{g:['#8ba05a','#869a56'],p:['#c0ae80','#b8a678'],dot:'rgba(0,0,0,.12)'},
+ {id:'normandiet',name:'Normandiet',when:'Juni 1944',diff:'Middel',emoji:'⚓',cols:15,rows:22,
+  hpk:1,gold:420,theme:{g:['#a8b472','#a2ae6e'],p:['#c7b88a','#bfb082'],dot:'rgba(0,0,0,.1)'},pool:[['soldat',1,6],['motor',2,3],['fald',3,2],['jeep',3,3],['halv',4,3],['panzer',6,3],['stuka',7,2],['tiger',9,2.5],['bombe',11,1.5]],
   paths:[
   [[-1,3],[10,3],[10,8],[4,8],[4,13],[11,13],[11,18],[7,18],[7,22]],
   [[15,6],[10,6],[10,8],[4,8],[4,13],[11,13],[11,18],[7,18],[7,22]],
   [[-1,3],[10,3],[10,13],[11,13],[11,18],[7,18],[7,22]]]},
- {id:'ebenemael',name:'Eben-Emael, maj 1940',diff:'Middel',emoji:'🏰',cols:15,rows:22,hpk:1,gold:420,
-  theme:{g:['#6a7a52','#657550'],p:['#8a8470','#847e6a'],dot:'rgba(0,0,0,.15)'},
-  pool:[['soldat',1,5],['fald',1,4],['motor',2,3],['stuka',3,3],['jeep',4,3],['halv',5,3],['panzer',7,3],['bombe',8,2],['tiger',13,2]],
+ {id:'ardennerne',name:'Ardennerne',when:'Dec. 1944',diff:'Svær',emoji:'🌨️',cols:15,rows:22,
+  hpk:1.1,gold:450,theme:{g:['#dfe8ee','#d6e1e9'],p:['#8f9aa0','#899499'],dot:'rgba(90,120,150,.15)',snow:true},pool:[['soldat',1,4],['jeep',2,3],['halv',3,3],['panzer',4,4],['tiger',6,4],['stuka',8,2],['bombe',11,1.5]],
   paths:[
   [[7,-1],[7,5],[2,5],[2,11],[12,11],[12,17],[7,17],[7,22]],
   [[-1,10],[2,10],[2,11],[12,11],[12,17],[7,17],[7,22]],
   [[15,8],[12,8],[12,17],[7,17],[7,22]]]},
- {id:'storbritannien',name:'Slaget om Storbritannien, 1940',diff:'Svær',emoji:'🛩️',cols:15,rows:22,hpk:1,gold:460,
+ {id:'storbritannien',name:'Storbritannien',when:'1940',diff:'Svær',emoji:'🛩️',cols:15,rows:22,hpk:1,gold:460,
   theme:{g:['#7fa05a','#7a9a56'],p:['#8a8a82','#84847c'],dot:'rgba(0,0,0,.1)'},
   pool:[['soldat',1,5],['stuka',2,3],['fald',2,2],['motor',3,2],['bombe',4,3],['jeep',5,2],['halv',7,2],['panzer',9,2],['tiger',14,1.5]],
   paths:[
   [[-1,4],[8,4],[8,10],[2,10],[2,16],[12,16],[12,20],[7,20],[7,22]],
   [[15,7],[8,7],[8,10],[2,10],[2,16],[12,16],[12,20],[7,20],[7,22]],
   [[-1,4],[8,4],[8,16],[12,16],[12,20],[7,20],[7,22]]]},
- {id:'tobruk',name:'Tobruk, april 1941',diff:'Svær',emoji:'🏜️',cols:17,rows:22,hpk:1.05,gold:440,
+ {id:'alamein',name:'El Alamein',when:'Okt. 1942',diff:'Svær',emoji:'🏜️',cols:17,rows:22,hpk:1.05,gold:440,
   theme:{g:['#d4b476','#cdad6d'],p:['#9a8050','#927a4a'],dot:'rgba(110,80,30,.16)'},
   pool:[['soldat',1,4],['motor',2,3],['jeep',2,4],['halv',4,3],['panzer',5,3.5],['stuka',6,2],['tiger',10,2.5],['bombe',12,1.5]],
   paths:[
   [[-1,3],[14,3],[14,9],[3,9],[3,15],[14,15],[14,19],[8,19],[8,22]],
   [[17,12],[14,12],[14,19],[8,19],[8,22]],
   [[-1,3],[14,3],[14,19],[8,19],[8,22]]]},
- {id:'kreta',name:'Kreta, maj 1941',diff:'Middel',emoji:'🪂',cols:15,rows:22,hpk:1,gold:440,
-  theme:{g:['#8f9a5a','#8a9556'],p:['#b09a70','#a8926a'],dot:'rgba(0,0,0,.12)'},
-  pool:[['fald',1,6],['soldat',1,4],['motor',3,2],['stuka',3,3],['jeep',4,2],['halv',6,2],['bombe',6,2],['panzer',9,2],['tiger',14,1]],
+ {id:'berlin',name:'Berlin',when:'April 1945',diff:'Svær',emoji:'🏛️',cols:15,rows:22,
+  hpk:1.15,gold:480,theme:{g:['#5f5c56','#5a5750'],p:['#3f3d39','#3a3834'],dot:'rgba(0,0,0,.18)',ruins:true},pool:[['soldat',1,6],['jeep',2,2],['halv',3,3],['panzer',4,4],['tiger',5,4],['stuka',6,2],['bombe',7,2]],
   paths:[
   [[7,-1],[7,4],[12,4],[12,9],[3,9],[3,14],[7,14],[7,22]],
   [[-1,9],[3,9],[3,14],[7,14],[7,22]],
@@ -155,7 +162,7 @@ const MAPS=[
   [[7,-1],[7,4],[12,4],[12,14],[7,14],[7,22]]]}
 ];
 for(const m of MAPS){const f=18/m.rows,R=m.rows,C=m.cols;m.paths=m.paths.map(p=>p.map(([x,y])=>[x>=C?15:x<0?-1:Math.round(x*15/C),y>=R?18:y<0?-1:Math.round(y*f)]));m.rows=18;m.cols=15;}
-const ORDER=['westerplatte','ruinbyen','landevej','vinter','ebenemael','ardenner','kryds','normandiet','storbritannien','tobruk','kreta'];
+const ORDER=['warszawa','sedan','dunkerque','storbritannien','moskva','alamein','stalingrad','kursk','normandiet','ardennerne','berlin'];
 MAPS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 
 /* ---------- Forsvar ----------
@@ -859,9 +866,9 @@ function showOv(h,solid){const o=$('ov');o.innerHTML=h;o.style.background=solid?
 function hideOv(){$('ov').style.display='none';}
 function showMenu(){
  state='menu';map=null;
- showOv(`<a id="back" class="btn" href="https://seranodk.github.io/">Tilbage til spillehallen</a><h1>🎖️ Tårnforsvar</h1><p>De første slag 1939–41. Hold stand med 10 slags forsvar<br>mod soldater, kampvogne og fly! Vælg en bane:</p>`+
- MAPS.map((m,i)=>{const lk=!unlocked(m),pre=lk&&MAPS.find(x=>x.id===m.req);return `<button class="btn map${lk?' lock':''}" data-i="${i}"><span style="font-size:30px">${lk?'🔒':m.emoji}</span><span>${m.name}<small>${lk?'':m.diff+' · Bedste: bølge '+best(m.id)+'/'+MAXWAVE}</small></span>${lk?'':`<span class="stars">${starHtml(starsOf(m.id))}</span>`}</button>`;}).join('')+`<div id="ver">v${VERSION}</div>`,true);
- document.querySelectorAll('#ov .map[data-i]').forEach(b=>b.onclick=()=>{const m=MAPS[+b.dataset.i];if(unlocked(m))newGame(m);});
+ showOv(`<a id="back" class="btn" href="https://seranodk.github.io/" style="font-size:12px;padding:6px 9px">Tilbage til spillehallen</a><h1>🎖️ Tårnforsvar</h1><p>Anden verdenskrig 1939–1945: de største slag.<br>Vælg en bane:</p><div id="mgrid">`+
+ MAPS.map((m,i)=>`<button class="btn map" data-i="${i}"><span class="em">${m.emoji}</span><span style="min-width:0"><b>${m.name}</b><small>${m.when} · ${m.diff}</small><span class="stars">${starHtml(starsOf(m.id))}</span></span></button>`).join('')+`</div><div id="ver">v${VERSION}</div>`,true);
+ document.querySelectorAll('#ov .map[data-i]').forEach(b=>b.onclick=()=>newGame(MAPS[+b.dataset.i]));
 }
 
 /* ---------- Input ---------- */
