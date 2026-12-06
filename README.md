@@ -2,7 +2,7 @@
 
 Et tårnforsvarsspil i anden verdenskrig til mobil og browser. Forsvar hovedkvarteret mod bølger af soldater, køretøjer, kampvogne og fly.
 
-- 11 baner fra de største slag i anden verdenskrig 1939–1945, alle åbne fra start: Warszawa (1939), Sedan (1940), Dunkerque (1940), Storbritannien (1940), Moskva (1941), El Alamein (1942), Stalingrad (1942–43), Kursk (1943), Normandiet (1944), Ardennerne (1944) og Berlin (1945). Hver bane har egen sværhedsgrad, eget udseende og egen bølgeliste (fx mange fly over Storbritannien og tunge kampvogne ved Kursk). Man får 1–3 stjerner pr. bane efter hvor mange liv man har tilbage (≥15 = 3, ≥8 = 2) Alle baner er lige store (15×18 felter) med samme feltstørrelse. Træk lidt op/ned for at se hele banen, aldrig til siden
+- 11 baner fra de største slag i anden verdenskrig 1939–1945, alle åbne fra start: Polen angribes (Warszawa 1939), Gennembrud i Frankrig (Sedan 1940), Flugten fra Dunkerque (1940), Slaget om England (1940), Mod Moskva i vinterkulde (1941), Ørkenkrig i Afrika (El Alamein 1942), Kampen om Stalingrad (1942–43), Kampvognsslaget (Kursk 1943), D-dag, landgangen (Normandiet 1944), Det sidste angreb (Ardennerne 1944) og Slaget om Berlin (1945). Hver bane har egen sværhedsgrad, eget udseende og egen bølgeliste (fx mange fly over Storbritannien og tunge kampvogne ved Kursk). Man får 1–3 stjerner pr. bane efter hvor mange liv man har tilbage (≥15 = 3, ≥8 = 2) Alle baner er lige store (15×18 felter) med samme feltstørrelse. Træk lidt op/ned for at se hele banen, aldrig til siden
 - Terræn (skov, ruiner, sten) kan ikke bebygges
 - 10 forsvar: MG-rede, Snigskytte, Pigtråd, Flamme, Morter, Pakkanon, Luftværn, Haubits samt Barrikade og Pindsvin (spærringer på vejen). Alle kan opgraderes 2 gange
 - 11 fjendetyper: soldat, motorcykel, jeep, halvbælte, panserkampvogn, tungt kampvogn, faldskærmssoldat, styrtbomber, bombefly samt 2 bosser (bølge 10 og 20)
@@ -15,6 +15,7 @@ Spillet bruger kun rigtige optagelser. Læg mp3-filer i mappen `sounds/` med dis
 Mangler en fil, er der bare stille. Der er ingen syntetiske lyde.
 
 ## Versioner
+- v1.0.1: mere sigende banenavne, med sted og år på linjen under
 - v1.0: banerne dækker nu hele krigen 1939–1945 med de største slag (Moskva, El Alamein, Stalingrad, Kursk, Normandiet, Ardennerne og Berlin er nye). Hovedmenuen er gjort kompakt i to kolonner, så alle baner er på én skærm, og kan rulles, hvis skærmen er meget lille
 - v0.9.3: alle baner har samme feltstørrelse (15 felter i bredden, aldrig sidescroll), og man kan trække lidt op/ned. Tobruk og Dunkerque er gjort smallere
 - v0.9.2: Pigtråd er tilbage; Stab er fjernet i stedet (10 forsvar)
