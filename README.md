@@ -15,6 +15,7 @@ Spillet bruger kun rigtige optagelser. Læg mp3-filer i mappen `sounds/` med dis
 Mangler en fil, er der bare stille. Der er ingen syntetiske lyde.
 
 ## Versioner
+- v1.5: tårnmenu i layout A (ikon + pris øverst, navn nederst) og lavere, så start-knappen er fri; antal liv (10/30/50) vælges på hovedmenuen øverst til højre, og sværhedsgrad ligger i banernes design og bølgerne (nemme baner har svagere fjender); hjælpen kan scrolles med fast Luk-knap
 - v1.4: 12 baner (ny: Pearl Harbor 1941); liv efter sværhed: Nem 50, Middel 30, Svær 10; detaljekortet ved hold er fjernet (detaljer står kun i Hjælp på hovedmenuen); hovedmenuen fylder skærmen med store farvede ikoner og farve for sværhed; stjerner efter andel af liv tilbage
 - v1.3.2: hjælpeknappen er kun på hovedmenuen; hovedmenuen har lysere baggrund og lysere banefelter
 - v1.3.1: Fortryd køb gælder i 3 sekunder (fuld refundering) og toner ud, til den forsvinder

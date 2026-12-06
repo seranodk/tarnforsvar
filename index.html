@@ -23,7 +23,7 @@ button,.btn{font:inherit;border:0;border-radius:11px;color:#fff;background:#3d4a
 button:active{filter:brightness(1.3)}
 button:disabled{opacity:.45}
 #start{flex:1;background:#b5651d}
-#panel{padding:5px 8px 6px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,54px);gap:4px;height:127px;box-sizing:border-box;overflow:hidden;background:linear-gradient(#56654a,#46533b);border-top:2px solid #7d8d6a}
+#panel{padding:5px 8px 6px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,44px);gap:4px;height:103px;box-sizing:border-box;overflow:hidden;background:linear-gradient(#56654a,#46533b);border-top:2px solid #7d8d6a}
 #tcard{display:none;position:absolute;left:6px;right:6px;top:6px;z-index:6;pointer-events:none}
 .tinfo{display:flex;gap:8px;align-items:center;background:rgba(18,26,14,.9);border-radius:10px;padding:4px 8px;border-left:5px solid var(--tc,#e0b63a);box-shadow:0 2px 8px #0008}
 .tinfo canvas,.shop canvas,.info canvas{background:radial-gradient(circle at 40% 35%,#f6f1dc,#cfc7a6);border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(60,50,20,.35)}
@@ -36,7 +36,9 @@ button:disabled{opacity:.45}
 .btrack u{position:absolute;top:0;bottom:0;background:#6fd36f;border-radius:0 4px 4px 0}
 #panel.sel{display:flex;flex-wrap:wrap;gap:6px;align-content:center;grid-template-rows:none}
 #panel.sel button{flex:1 1 auto;padding:10px 8px;font-size:14px;background:#75865f}
-#htab{width:min(460px,100%);border-collapse:collapse;text-align:left;font-size:12px;line-height:1.3}
+#hhead{display:flex;align-items:center;justify-content:space-between;width:min(460px,100%);flex:none}
+#hscroll{width:min(460px,100%);flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
+#htab{width:100%!important;width:min(460px,100%);border-collapse:collapse;text-align:left;font-size:12px;line-height:1.3}
 #htab td{padding:6px 5px;border-top:1px solid rgba(255,255,255,.14);vertical-align:top}
 #htab td:first-child{width:78px;text-align:center;font-weight:800;font-size:11.5px;border-left:4px solid var(--tc)}
 #htab td:first-child small{display:block;font-weight:400;opacity:.8}
@@ -46,8 +48,10 @@ button:disabled{opacity:.45}
 .plab{font-weight:800;font-size:13px;opacity:.85;white-space:nowrap}
 .chip{display:flex;align-items:center;gap:3px;background:rgba(255,255,255,.09);border-radius:10px;padding:1px 6px 1px 2px;font-weight:800;font-size:11.5px;white-space:nowrap;flex:none}
 .chip.boss{border:1.5px solid #e0533f;background:rgba(224,83,63,.18)}
-.shop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px 0;font-size:10px;line-height:1.1;border:2px solid transparent;border-radius:9px;background:#75865f;box-shadow:inset 0 3px 0 var(--tc,#e0b63a);text-shadow:0 1px 1px #0006}
-.shop b{font-size:19px;font-weight:400}
+.shop{display:grid;grid-template-columns:auto auto;grid-template-areas:"i p" "n n";justify-content:center;align-items:center;column-gap:5px;row-gap:0;padding:2px 0;font-size:10px;line-height:1.1;border:2px solid transparent;border-radius:9px;background:#75865f;box-shadow:inset 0 3px 0 var(--tc,#e0b63a);text-shadow:0 1px 1px #0006}
+.shop canvas{grid-area:i;justify-self:end}
+.shop span:nth-of-type(1){grid-area:n;text-align:center}
+.shop span:nth-of-type(2){grid-area:p;justify-self:start;font-size:11px;font-weight:800;color:#ffe9a0}
 .shop.sel{border-color:#fff3a0;background:#93a678;box-shadow:inset 0 3px 0 var(--tc,#e0b63a),0 0 0 2px rgba(255,243,160,.5)}
 .shop.no{opacity:.5}
 .info{flex:1 1 100%;display:flex;align-items:center;font-size:13px;line-height:1.25;padding-left:4px}
@@ -73,7 +77,10 @@ button:disabled{opacity:.45}
 .map.lock{background:#2a3024;color:#8a9180}
 .map .stars{margin-left:auto;font-size:17px;letter-spacing:1px;color:#f4c430;white-space:nowrap}
 .map .stars i{color:#fff3;font-style:normal}
-#back{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;font-size:13px;padding:8px 10px}
+#mtop{position:absolute;top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;display:flex;gap:6px;justify-content:space-between}
+#mtop .btn{font-size:12.5px;padding:7px 9px;background:#7c8f63;white-space:nowrap}
+#mtop #back{background:#3d4a33}
+#mtop #mlives{background:#c0492f}
 #ver{font-size:12px;opacity:.5;margin-top:4px}
 </style>
 </head>
@@ -88,8 +95,8 @@ button:disabled{opacity:.45}
 
 <script>
 'use strict';
-const VERSION='1.4';
-const CS=40,MAXWAVE=20,SPD=1.25,BASEH=40,LIVESD={Nem:50,Middel:30,Svær:10};let lives0=20;let COLS=15,ROWS=22,W=600,H=880+BASEH,baseHit=0,baseAmt=0;
+const VERSION='1.5';
+const CS=40,MAXWAVE=20,SPD=1.25,BASEH=40;let lives0=30;function getLives(){try{const v=+localStorage.getItem('tf2_lives');return [10,30,50].includes(v)?v:30;}catch(e){return 30;}}let COLS=15,ROWS=22,W=600,H=880+BASEH,baseHit=0,baseAmt=0;
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const DPR=Math.min(window.devicePixelRatio||1,3);
 let cw=360,ch=520;const cam={x:300,y:0,z:.75};
@@ -110,7 +117,7 @@ const MAPS=[
   paths:[
   [[-1,2],[12,2],[12,6],[2,6],[2,10],[12,10],[12,14],[2,14],[2,18],[7,18],[7,22]],
   [[-1,2],[12,2],[12,6],[12,10],[12,14],[2,14],[2,18],[7,18],[7,22]]]},
- {id:'sedan',name:'Frankrig',when:'1940',diff:'Nem',emoji:'🌲',cols:15,rows:22,paths:[
+ {id:'sedan',name:'Frankrig',when:'1940',diff:'Nem',emoji:'🌲',cols:15,rows:22,hpk:.9,paths:[
   [[3,-1],[3,6],[7,6],[7,12],[7,16],[2,16],[2,20],[7,20],[7,22]],
   [[3,-1],[3,6],[7,6],[7,12],[7,16],[12,16],[12,20],[7,20],[7,22]],
   [[15,4],[11,4],[11,12],[7,12],[7,16],[2,16],[2,20],[7,20],[7,22]],
@@ -121,7 +128,7 @@ const MAPS=[
   [[-1,4],[4,4],[4,11],[10,11],[10,18],[7,18],[7,22]],
   [[15,4],[10,4],[10,11],[4,11],[4,18],[7,18],[7,22]],
   [[7,-1],[7,7],[1,7],[1,15],[7,15],[7,22]]]},
- {id:'dunkerque',name:'Dunkerque',when:'1940',diff:'Nem',emoji:'🌊',cols:17,rows:24,hpk:1,gold:420,
+ {id:'dunkerque',name:'Dunkerque',when:'1940',diff:'Nem',emoji:'🌊',cols:17,rows:24,hpk:.9,gold:420,
   theme:{g:['#cdbd8e','#c6b585'],p:['#8e7d5a','#867553'],dot:'rgba(90,70,30,.14)'},
   pool:[['soldat',1,6],['motor',2,3],['fald',2,3],['jeep',3,3],['stuka',4,3],['halv',5,3],['panzer',7,3],['bombe',8,2.5],['tiger',12,2]],
   paths:[
@@ -129,7 +136,7 @@ const MAPS=[
   [[17,6],[13,6],[13,13],[13,18],[8,18],[8,24]],
   [[-1,11],[3,11],[3,13],[13,13],[13,18],[8,18],[8,24]],
   [[-1,3],[13,3],[13,13],[13,18],[8,18],[8,24]]]},
- {id:'warszawa',name:'Warszawa',when:'1939',diff:'Nem',emoji:'🏚️',cols:15,rows:24,hpk:1.05,gold:420,
+ {id:'warszawa',name:'Warszawa',when:'1939',diff:'Nem',emoji:'🏚️',cols:15,rows:24,hpk:.9,gold:420,
   theme:{g:['#6f6c64','#67645d'],p:['#4a4843','#45433e'],dot:'rgba(0,0,0,.16)',ruins:true},
   paths:[
   [[3,-1],[3,3],[11,3],[11,9],[3,9],[3,15],[7,15],[7,24]],
@@ -146,7 +153,7 @@ const MAPS=[
   [[-1,15],[3,15],[3,17],[10,17],[10,21],[7,21],[7,26]],
   [[-1,2],[6,2],[6,17],[10,17],[10,21],[7,21],[7,26]]]},
  {id:'normandiet',name:'Normandiet',when:'1944',diff:'Nem',emoji:'⚓',cols:15,rows:22,
-  hpk:1,gold:420,theme:{g:['#a8b472','#a2ae6e'],p:['#c7b88a','#bfb082'],dot:'rgba(0,0,0,.1)'},pool:[['soldat',1,6],['motor',2,3],['fald',3,2],['jeep',3,3],['halv',4,3],['panzer',6,3],['stuka',7,2],['tiger',9,2.5],['bombe',11,1.5]],
+  hpk:.9,gold:420,theme:{g:['#a8b472','#a2ae6e'],p:['#c7b88a','#bfb082'],dot:'rgba(0,0,0,.1)'},pool:[['soldat',1,6],['motor',2,3],['fald',3,2],['jeep',3,3],['halv',4,3],['panzer',6,3],['stuka',7,2],['tiger',9,2.5],['bombe',11,1.5]],
   paths:[
   [[-1,3],[10,3],[10,8],[4,8],[4,13],[11,13],[11,18],[7,18],[7,22]],
   [[15,6],[10,6],[10,8],[4,8],[4,13],[11,13],[11,18],[7,18],[7,22]],
@@ -246,7 +253,7 @@ function newGame(m){
  map=m;COLS=m.cols;ROWS=m.rows;W=COLS*CS;H=ROWS*CS+BASEH;baseHit=0;cam.x=W/2;cam.y=H/2;cam.z=minZ();pathCells=buildPathCells(m);blocked=buildBlocked();pts=m.paths.map(p=>p.map(([c,r])=>[(c+.5)*CS,(r+.5)*CS]));parts=[];scorch=[];renderTerrain();
  entries=[];for(const p of m.paths){const k=p[0][0]+','+p[0][1];if(!entries.some(e=>e.k===k)){const dx=Math.sign(p[1][0]-p[0][0]),dy=Math.sign(p[1][1]-p[0][1]);entries.push({k,c:p[0][0],r:p[0][1],dx,dy,hd:dirIdx(dx,dy)});}}
  exits=new Set(m.paths.map(p=>p[p.length-1][0]+','+p[p.length-1][1]));const ex=m.paths[0][m.paths[0].length-1];exitCell={c:ex[0],r:ex[1]};
- towers=[];enemies=[];shots=[];fx=[];gold=m.gold||380;lives0=LIVESD[m.diff]||20;lives=lives0;wave=0;spawnList=[];spawnT=0;hpm=1;waveActive=false;speed=1;paused=false;sel=null;shop=null;hov=null;spawnIdx=0;time=0;
+ towers=[];enemies=[];shots=[];fx=[];gold=m.gold||380;lives0=getLives();lives=lives0;wave=0;spawnList=[];spawnT=0;hpm=1;waveActive=false;speed=1;paused=false;sel=null;shop=null;hov=null;spawnIdx=0;time=0;
  recalcField();fieldT=.5;upcoming=makeWave(1);
  state='play';hideOv();hud();setPanel();updStart();fit();$('pause').textContent='⏸';$('speed').textContent='⏩ ×1';
 }
@@ -951,7 +958,7 @@ function setPanel(){
   const x=document.createElement('button');x.textContent='✖';x.style.flex='0 0 auto';x.onclick=()=>{sel=null;setPanel();};p.appendChild(x);
  }else{
   for(const k in TT){const d=TT[k];const b=document.createElement('button');b.className='shop'+(shop===k?' sel':'')+(gold<d.cost?' no':'');b.dataset.k=k;b.style.setProperty('--tc',TC[k]);
-   b.appendChild(iconCanvas(k,28,0,-0.75));const nm=document.createElement('span');nm.textContent=d.name;b.appendChild(nm);const pr=document.createElement('span');pr.textContent=d.cost+'💰';b.appendChild(pr);wireDrag(b,k);b.onclick=()=>{if(noClick){noClick=false;return;}shop=shop===k?null:k;showCard(shop);};p.appendChild(b);}
+   b.appendChild(iconCanvas(k,26,0,-0.75));const nm=document.createElement('span');nm.textContent=d.name;b.appendChild(nm);const pr=document.createElement('span');pr.textContent=d.cost+'💰';b.appendChild(pr);wireDrag(b,k);b.onclick=()=>{if(noClick){noClick=false;return;}shop=shop===k?null:k;showCard(shop);};p.appendChild(b);}
  }
 }
 function hint(d){fx.push({k:'txt',x:cam.x,y:cam.y+ch/(2*cam.z)-60/cam.z,s:d.name+': '+d.tip,t:1.6,T:1.6});}
@@ -959,9 +966,9 @@ function showOv(h,solid){const o=$('ov');o.innerHTML=h;o.style.justifyContent=so
 function hideOv(){$('ov').style.display='none';}
 function showMenu(){
  state='menu';map=null;
- showOv(`<a id="back" class="btn" href="https://seranodk.github.io/" style="font-size:12px;padding:6px 9px">Tilbage til spillehallen</a><button id="mhelp" class="btn" style="position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;font-size:13px;padding:6px 10px;background:#7c8f63">❓ Hjælp</button><h1>🎖️ Tårnforsvar</h1><p>Anden verdenskrig 1939–1945: de største slag.<br>Vælg en bane:</p><div id="mgrid">`+
- MAPS.map((m,i)=>{const th=m.theme||{g:['#74804c'],p:['#a58a63']};return `<button class="btn map d${m.diff==='Nem'?0:m.diff==='Middel'?1:2}" data-i="${i}"><span class="em" style="background:linear-gradient(145deg,${th.g[0]},${th.p[0]})">${m.emoji}</span><span style="min-width:0"><b>${m.name}</b><small>${m.when}</small><span class="stars">${starHtml(starsOf(m.id))}</span><span class="dpill">${m.diff} · ${LIVESD[m.diff]} liv</span></span></button>`}).join('')+`</div><div id="ver">v${VERSION}</div>`,'menu');
- $('mhelp').onclick=showHelp;
+ showOv(`<div id="mtop"><button id="mhelp" class="btn">❓ Hjælp</button><a id="back" class="btn" href="https://seranodk.github.io/">Spillehallen</a><button id="mlives" class="btn">❤ ${getLives()} liv</button></div><h1>🎖️ Tårnforsvar</h1><p>Anden verdenskrig 1939–1945: de største slag.<br>Vælg en bane:</p><div id="mgrid">`+
+ MAPS.map((m,i)=>{const th=m.theme||{g:['#74804c'],p:['#a58a63']};return `<button class="btn map d${m.diff==='Nem'?0:m.diff==='Middel'?1:2}" data-i="${i}"><span class="em" style="background:linear-gradient(145deg,${th.g[0]},${th.p[0]})">${m.emoji}</span><span style="min-width:0"><b>${m.name}</b><small>${m.when}</small><span class="stars">${starHtml(starsOf(m.id))}</span><span class="dpill">${m.diff}</span></span></button>`}).join('')+`</div><div id="ver">v${VERSION}</div>`,'menu');
+ $('mhelp').onclick=showHelp;$('mlives').onclick=()=>{const c=getLives(),n=c===30?50:c===50?10:30;try{localStorage.setItem('tf2_lives',n)}catch(e){}$('mlives').textContent='❤ '+n+' liv';};
  document.querySelectorAll('#ov .map[data-i]').forEach(b=>b.onclick=()=>newGame(MAPS[+b.dataset.i]));
 }
 
@@ -1039,12 +1046,12 @@ const HELP={
 };
 function showHelp(){
  if(state==='play'&&!paused){paused=true;$('pause').textContent='▶';}
- let h='<h1>❓ Hjælp</h1><p style="margin:0;font-size:12.5px">Træk et tårn fra menuen ud på banen. Tryk på et opstillet tårn for at opgradere eller sælge. Tårne bygges ved siden af vejen, undtagen Barrikade og Pindsvin, som lægges på vejen.</p><table id="htab">';
+ let h='<div id="hhead"><h1>❓ Hjælp</h1><button class="btn" id="hclose">Luk</button></div><div id="hscroll"><p style="margin:0 0 6px;font-size:12.5px">Træk et tårn fra menuen ud på banen. Tryk på et opstillet tårn for at opgradere eller sælge. Tårne bygges ved siden af vejen, undtagen Barrikade og Pindsvin, som lægges på vejen.</p><table id="htab">';
  for(const k in TT){const d=TT[k];const dps=d.dmg>1?Math.round(d.dmg*(d.splash?1.2:1)/d.rate):0;
   const st=d.kind==='barrier'?'Styrke '+d.hp:d.kind==='slow'?'Rækkevidde '+d.rng.toFixed(1)+' felter':'Skade '+d.dmg+' pr. skud · ca. '+dps+' pr. sek. · rækkevidde '+d.rng.toFixed(1)+' felter';
   h+=`<tr style="--tc:${TC[k]}"><td><span class="hi" data-k="${k}"></span>${d.name}<small>${d.cost}💰</small></td><td><b>${st}</b><br>${HELP[k]}</td></tr>`;}
- h+='</table><button class="btn map" id="hclose" style="justify-content:center;width:min(460px,100%)">Luk</button>';
- showOv(h,true);
+ h+='</table></div>';
+ showOv(h,true);$('ov').style.justifyContent='flex-start';
  document.querySelectorAll('#htab .hi').forEach(e=>e.appendChild(iconCanvas(e.dataset.k,34,0,-0.75)));
  $('hclose').onclick=()=>{if(state==='menu')showMenu();else{hideOv();if(state==='play'){paused=false;$('pause').textContent='⏸';}}};
 }
