@@ -15,6 +15,7 @@ Spillet bruger kun rigtige optagelser. Læg mp3-filer i mappen `sounds/` med dis
 Mangler en fil, er der bare stille. Der er ingen syntetiske lyde.
 
 ## Versioner
+- v1.3.1: Fortryd køb gælder i 3 sekunder (fuld refundering) og toner ud, til den forsvinder
 - v1.3: hjælpeknap (❓) nederst: tabel med ét tårn pr. linje, navn og pris til venstre og forklaring, tal og styrker/svagheder til højre
 - v1.2.2: tårnmenuen har fast højde som før, så banen aldrig ændrer størrelse; tårnets detaljer vises kun som et lille kort øverst, mens man holder på tårnet for at placere det
 - v1.2.1: lysere menu med farve pr. tårntype og tårnikoner på lys plade, så forsvarene er lettere at kende

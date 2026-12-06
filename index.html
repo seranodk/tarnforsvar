@@ -13,6 +13,8 @@ html,body{margin:0;height:100%;background:#1c2218;overflow:hidden;overscroll-beh
 #hud{display:flex;align-items:center;gap:8px;padding:2px 8px 3px;font-weight:800;font-size:15px}
 #hWave{font-size:12px;opacity:.8;line-height:1.1;text-align:center;white-space:normal!important;max-width:44px}
 #hud span{white-space:nowrap}
+@keyframes ufade{0%,55%{opacity:1}100%{opacity:0}}
+#undo.fade{animation:ufade 3s linear forwards}
 #undo{display:none;position:absolute;right:8px;bottom:8px;z-index:5;background:#b5651d;padding:9px 13px;font-size:14px;box-shadow:0 2px 8px #0008}
 #stage{position:relative;touch-action:none;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 canvas{display:block;width:100%;height:100%;touch-action:none}
@@ -78,7 +80,7 @@ button:disabled{opacity:.45}
 
 <script>
 'use strict';
-const VERSION='1.3';
+const VERSION='1.3.1';
 const CS=40,MAXWAVE=20,SPD=1.25,BASEH=40,LIVES0=20;let COLS=15,ROWS=22,W=600,H=880+BASEH,baseHit=0,baseAmt=0;
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const DPR=Math.min(window.devicePixelRatio||1,3);
@@ -979,8 +981,8 @@ function buildAt(k,c,r){
  if(d.kind==='barrier')fieldDirty=true;play('byg');hud();offerUndo(t,d.cost);if(!sel)setPanel();return true;
 }
 let lastBuy=null,undoTm=0,drag=null,noClick=false;
-function offerUndo(t,cost){lastBuy={t,cost};const b=$('undo');b.textContent='↩ Fortryd køb  +'+cost+'💰';b.style.display='block';clearTimeout(undoTm);undoTm=setTimeout(hideUndo,6000);}
-function hideUndo(){lastBuy=null;$('undo').style.display='none';}
+function offerUndo(t,cost){lastBuy={t,cost};const b=$('undo');b.textContent='↩ Fortryd køb  +'+cost+'💰';b.style.display='block';b.classList.remove('fade');void b.offsetWidth;b.classList.add('fade');clearTimeout(undoTm);undoTm=setTimeout(hideUndo,3000);}
+function hideUndo(){lastBuy=null;const u=$('undo');u.style.display='none';u.classList.remove('fade');}
 function doUndo(){if(!lastBuy)return;const {t,cost}=lastBuy;if(towers.includes(t)){towers=towers.filter(x=>x!==t);gold+=cost;if(TT[t.k].kind==='barrier')fieldDirty=true;if(sel===t){sel=null;}fx.push({k:'txt',x:t.x,y:t.y-10,s:'Fortrudt',t:.9,T:.9});hud();setPanel();}hideUndo();}
 function showT(k,l,v){const t=$('tcard');t.innerHTML='';t.appendChild(infoCard(k,l||0,v||0));t.style.display='block';}
 function hideT(){$('tcard').style.display='none';}
