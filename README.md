@@ -15,6 +15,8 @@ Spillet bruger kun rigtige optagelser. Læg mp3-filer i mappen `sounds/` med dis
 Mangler en fil, er der bare stille. Der er ingen syntetiske lyde.
 
 ## Versioner
+- v1.2.1: lysere menu med farve pr. tårntype og tårnikoner på lys plade, så forsvarene er lettere at kende
+- v1.2: pænere grafik: terræn tegnet med varierede flader, græsstrå, blomster, småsten, sne og murbrokker og bløde kanter mellem vej og jord, hjulspor, blød skygge under tårne og mere varierede træer, lys og vignet; mundingsild, røg og støv ved skud, gnister ved træffere, eksplosioner med røg og gnister og sodpletter, der bliver liggende, og vrag der ryger
 - v1.1.1: ingen scroll på banen (hele banen altid synlig), topbaren er rykket op, og basen i bunden er gjort smallere
 - v1.1: træk et forsvar fra menuen ned på banen (rækkevidde og styrke vises under trækket, grøn/rød felt), Fortryd-knap efter køb (6 sek., fuld refusion), tydeligere markering af valgt tårn, liv vises som xx/20 øverst og basens tekst og bjælke er fjernet
 - v1.0.3: toppen er samlet i én linje: liv og guld til venstre, bølgetal og kommende fjender ved siden af, så der er mere plads til banen
