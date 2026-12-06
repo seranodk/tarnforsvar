@@ -53,13 +53,13 @@ button:disabled{opacity:.45}
 .info{flex:1 1 100%;display:flex;align-items:center;font-size:13px;line-height:1.25;padding-left:4px}
 #ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;gap:8px;background:#10150ef2;padding:46px 12px 14px;text-align:center}
 #mgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(440px,100%)}
-#mgrid .map{width:auto;padding:7px 8px;gap:7px;font-size:13.5px;line-height:1.15;border-radius:10px}
+#mgrid .map{background:#7c8f63;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);width:auto;padding:7px 8px;gap:7px;font-size:13.5px;line-height:1.15;border-radius:10px}
 #mgrid .map small{font-size:10.5px;margin-top:1px}
 #mgrid .map .stars{margin-left:0;display:block;font-size:12px;letter-spacing:0;margin-top:1px}
 #mgrid .map .em{font-size:22px}
 #mgrid .stars em{font-style:normal;font-size:10.5px;letter-spacing:0;color:#fff;opacity:.6;margin-left:3px}
-#ov h1{margin:0;font-size:26px}
-#ov p{margin:0;opacity:.85;font-size:13px;line-height:1.3}
+#ov h1{margin:0;font-size:26px;text-shadow:0 2px 3px #0005}
+#ov p{margin:0;opacity:.95;font-size:13px;line-height:1.3}
 .map{width:min(330px,88vw);display:flex;align-items:center;gap:12px;background:#3d4a33;font-size:18px;text-align:left}
 .map small{display:block;opacity:.7;font-weight:500;font-size:13px}
 .map.lock{background:#2a3024;color:#8a9180}
@@ -73,14 +73,14 @@ button:disabled{opacity:.45}
 <div id="app">
   <div id="hud"><span id="hLives">🏠 20/20</span><span id="hGold">💰 380</span><span id="hWave">Bølge 0/20</span><div id="preview"></div><button id="bMenu" style="padding:6px 10px">☰</button></div>
   <div id="stage"><canvas id="c"></canvas><div id="tcard"></div><button id="undo" onclick="doUndo()">↩ Fortryd køb</button></div>
-  <div id="ctrl"><button id="start">▶ Start bølge 1</button><button id="speed">⏩ ×1</button><button id="zoom" style="display:none">🔍</button><button id="pause">⏸</button><button id="help">❓</button></div>
+  <div id="ctrl"><button id="start">▶ Start bølge 1</button><button id="speed">⏩ ×1</button><button id="zoom" style="display:none">🔍</button><button id="pause">⏸</button></div>
   <div id="panel"></div>
 </div>
 <div id="ov"></div>
 
 <script>
 'use strict';
-const VERSION='1.3.1';
+const VERSION='1.3.2';
 const CS=40,MAXWAVE=20,SPD=1.25,BASEH=40,LIVES0=20;let COLS=15,ROWS=22,W=600,H=880+BASEH,baseHit=0,baseAmt=0;
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const DPR=Math.min(window.devicePixelRatio||1,3);
@@ -941,12 +941,13 @@ function setPanel(){
  }
 }
 function hint(d){fx.push({k:'txt',x:cam.x,y:cam.y+ch/(2*cam.z)-60/cam.z,s:d.name+': '+d.tip,t:1.6,T:1.6});}
-function showOv(h,solid){const o=$('ov');o.innerHTML=h;o.style.background=solid?'#10150e':'';o.style.display='flex';}
+function showOv(h,solid){const o=$('ov');o.innerHTML=h;o.style.background=solid==='menu'?'linear-gradient(#5d7048,#465838)':solid?'#10150e':'';o.style.display='flex';}
 function hideOv(){$('ov').style.display='none';}
 function showMenu(){
  state='menu';map=null;
- showOv(`<a id="back" class="btn" href="https://seranodk.github.io/" style="font-size:12px;padding:6px 9px">Tilbage til spillehallen</a><h1>🎖️ Tårnforsvar</h1><p>Anden verdenskrig 1939–1945: de største slag.<br>Vælg en bane:</p><div id="mgrid">`+
- MAPS.map((m,i)=>`<button class="btn map" data-i="${i}"><span class="em">${m.emoji}</span><span style="min-width:0"><b>${m.name}</b><small>${m.when}</small><span class="stars">${starHtml(starsOf(m.id))} <em>${m.diff}</em></span></span></button>`).join('')+`</div><div id="ver">v${VERSION}</div>`,true);
+ showOv(`<a id="back" class="btn" href="https://seranodk.github.io/" style="font-size:12px;padding:6px 9px">Tilbage til spillehallen</a><button id="mhelp" class="btn" style="position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;font-size:13px;padding:6px 10px;background:#7c8f63">❓ Hjælp</button><h1>🎖️ Tårnforsvar</h1><p>Anden verdenskrig 1939–1945: de største slag.<br>Vælg en bane:</p><div id="mgrid">`+
+ MAPS.map((m,i)=>`<button class="btn map" data-i="${i}"><span class="em">${m.emoji}</span><span style="min-width:0"><b>${m.name}</b><small>${m.when}</small><span class="stars">${starHtml(starsOf(m.id))} <em>${m.diff}</em></span></span></button>`).join('')+`</div><div id="ver">v${VERSION}</div>`,'menu');
+ $('mhelp').onclick=showHelp;
  document.querySelectorAll('#ov .map[data-i]').forEach(b=>b.onclick=()=>newGame(MAPS[+b.dataset.i]));
 }
 
@@ -1031,9 +1032,8 @@ function showHelp(){
  h+='</table><button class="btn map" id="hclose" style="justify-content:center;width:min(460px,100%)">Luk</button>';
  showOv(h,true);
  document.querySelectorAll('#htab .hi').forEach(e=>e.appendChild(iconCanvas(e.dataset.k,34,0,-0.75)));
- $('hclose').onclick=()=>{hideOv();if(state==='play'){paused=false;$('pause').textContent='⏸';}};
+ $('hclose').onclick=()=>{if(state==='menu')showMenu();else{hideOv();if(state==='play'){paused=false;$('pause').textContent='⏸';}}};
 }
-$('help').onclick=showHelp;
 $('pause').onclick=()=>{if(state!=='play')return;paused=!paused;$('pause').textContent=paused?'▶':'⏸';};
 $('bMenu').onclick=()=>{if(state==='play'){paused=true;$('pause').textContent='▶';showOv(`<h1>Pause</h1><button class="btn map" id="cont" style="justify-content:center">Fortsæt</button><button class="btn map" id="rest" style="justify-content:center">Start forfra</button><button class="btn map" id="tomenu" style="justify-content:center">Menu</button>`);
  $('cont').onclick=()=>{paused=false;$('pause').textContent='⏸';hideOv();};const cf=(id,txt,fn)=>{const b=$(id),o=b.textContent;let a=false,tm=0;b.onclick=()=>{if(!a){a=true;b.textContent='Er du sikker? '+txt;b.style.background='#a23a2a';tm=setTimeout(()=>{a=false;b.textContent=o;b.style.background='';},3000);return;}clearTimeout(tm);fn();};};cf('rest','Start forfra',()=>newGame(map));cf('tomenu','Til menu',showMenu);}};
