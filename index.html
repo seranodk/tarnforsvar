@@ -65,7 +65,7 @@ button:disabled{opacity:.45}
 
 <script>
 'use strict';
-const VERSION='0.9.1';
+const VERSION='0.9.2';
 const CS=40,MAXWAVE=20,SPD=1.25,BASEH=60,LIVES0=20;let COLS=15,ROWS=22,W=600,H=880+BASEH,baseHit=0,baseAmt=0;
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const DPR=Math.min(window.devicePixelRatio||1,3);
@@ -77,7 +77,7 @@ window.addEventListener('resize',fit);
 
 /* ---------- Lyd: kun rigtige optagelser (sounds/<navn>.mp3). Mangler filen, er der bare stille. ---------- */
 const SND={};
-['mg','sniper','morter','pak','flak','flamme','haubits','doed','byg','liv','vinde','tabt'].forEach(n=>{try{const a=new Audio();a.preload='auto';a.addEventListener('canplaythrough',()=>{SND[n]=a},{once:true});a.src='sounds/'+n+'.mp3';}catch(e){}});
+['mg','sniper','morter','pak','flak','flamme','haubits','pigtraad','doed','byg','liv','vinde','tabt'].forEach(n=>{try{const a=new Audio();a.preload='auto';a.addEventListener('canplaythrough',()=>{SND[n]=a},{once:true});a.src='sounds/'+n+'.mp3';}catch(e){}});
 function play(n){try{const a=SND[n];if(a){a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{});}}catch(e){}}
 
 /* ---------- Baner ---------- */
@@ -163,12 +163,12 @@ MAPS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const TT={
  mg:{name:'MG-rede',e:'🔫',cost:60,dmg:7,rng:2.7,rate:.22,ap:0,tg:'b',kind:'shoot',shot:{spd:560,col:'#ffe680',sz:2},sound:'mg',tip:'Bedst mod fodfolk og fly. Svag mod panser.'},
  sniper:{name:'Snigskytte',e:'🎯',cost:90,dmg:42,rng:4.3,rate:1.3,ap:.35,tg:'g',kind:'shoot',shot:{spd:700,col:'#ffffff',sz:2.5},sound:'sniper',tip:'Rammer ét mål hårdt langt væk. Kun jord.'},
+ wire:{name:'Pigtråd',e:'⛓️',cost:45,dmg:1,rng:1.9,rate:.8,ap:0,tg:'g',kind:'slow',sound:'pigtraad',tip:'Sænker alle fjender i rækkevidde til halv fart. Gør næsten ingen skade.'},
  flame:{name:'Flamme',e:'🔥',cost:110,dmg:12,rng:1.6,rate:.25,ap:.3,tg:'g',kind:'flame',sound:'flamme',tip:'Brænder alle tæt på. Kort rækkevidde, kun jord.'},
  morter:{name:'Morter',e:'💣',cost:100,dmg:30,rng:3.4,rate:1.6,ap:.6,tg:'g',kind:'shoot',splash:1.2,shot:{spd:230,col:'#222',sz:5},sound:'morter',tip:'Rammer flere på én gang. Langsom, kun jord.'},
  pak:{name:'Pakkanon',e:'🔩',cost:140,dmg:60,rng:3.1,rate:1.4,ap:1,tg:'g',kind:'shoot',shot:{spd:520,col:'#ffa733',sz:4},sound:'pak',tip:'Dræber kampvogne. Dyr, kun jord.'},
  flak:{name:'Luftværn',e:'🚀',cost:130,dmg:16,rng:3.5,rate:.4,ap:.5,tg:'a',kind:'shoot',splash:.7,shot:{spd:480,col:'#ffffff',sz:3.5},sound:'flak',tip:'Stærk mod fly. Rammer ikke jord.'},
  haubits:{name:'Haubits',e:'☄️',cost:260,dmg:95,rng:5.6,rate:3.2,ap:.8,tg:'g',kind:'shoot',splash:1.7,shot:{spd:260,col:'#111',sz:6.5},sound:'haubits',tip:'Enorm rækkevidde og skade. Meget langsom, kun jord.'},
- radio:{name:'Stab',e:'📡',cost:120,dmg:0,rng:2.9,rate:0,ap:0,tg:'b',kind:'buff',sound:'byg',tip:'Giver nabo-tårne bonus. Skyder ikke selv.'},
  barr:{path:true,name:'Barrikade',e:'🧱',cost:30,rng:0,dmg:0,kind:'barrier',hp:260,res:1,tg:'g',sound:'byg',tip:'Spærrer vejen og leder fjenden udenom. Kan skydes i stykker.'},
  hedge:{path:true,name:'Pindsvin',e:'✴️',cost:75,rng:0,dmg:0,kind:'barrier',hp:850,res:.5,tg:'g',sound:'byg',tip:'Tåler meget og holder kampvogne tilbage.'}
 };
@@ -820,12 +820,13 @@ function hpbar(e,d){const bw=Math.max(18,d.sz);const y=e.y-d.sz*.5-7;ctx.fillSty
 const $=id=>document.getElementById(id);
 function hud(){if(!map)return;$('hLives').textContent='🏠 '+lives;$('hGold').textContent='💰 '+Math.floor(gold);$('hWave').textContent='Bølge '+wave+'/'+MAXWAVE;}
 const STMAX={dps:1,rng:1,spd:1};
-for(const k in TT){const d=TT[k];if(d.rate>0&&d.dmg>0){STMAX.dps=Math.max(STMAX.dps,d.dmg*LM[2]*(d.splash?1.2:1)/d.rate);STMAX.rng=Math.max(STMAX.rng,d.rng*RM[2]);STMAX.spd=Math.max(STMAX.spd,1/d.rate);}}
+for(const k in TT){const d=TT[k];if(d.rate>0&&d.dmg>1){STMAX.dps=Math.max(STMAX.dps,d.dmg*LM[2]*(d.splash?1.2:1)/d.rate);STMAX.rng=Math.max(STMAX.rng,d.rng*RM[2]);STMAX.spd=Math.max(STMAX.spd,1/d.rate);}}
 function stOf(k,l,vet){const d=TT[k];return{dps:d.dmg*LM[l]*(1+.12*(vet||0))*(d.splash?1.2:1)/d.rate/STMAX.dps,rng:d.rng*RM[l]/STMAX.rng,spd:1/d.rate/STMAX.spd};}
 function infoCard(k,lvl,vet,extra){const d=TT[k];const card=document.createElement('div');card.className='tinfo';card.appendChild(iconCanvas(k,38,lvl,-0.7));
  const bx=document.createElement('div');bx.className='bars';
  const bar=(lab,v,nv)=>{const r=document.createElement('div');r.className='brow';r.innerHTML=`<span>${lab}</span><div class="btrack"><i style="width:${Math.min(100,v*100)}%"></i>${nv>v?`<u style="left:${v*100}%;width:${Math.min(100,nv*100)-v*100}%"></u>`:''}</div>`;bx.appendChild(r);};
  if(d.kind==='shoot'||d.kind==='flame'){const a=stOf(k,lvl,vet),n=lvl<2?stOf(k,lvl+1,vet):a;bar('Skade',a.dps,n.dps);bar('Rækkevidde',a.rng,n.rng);bar('Tempo',a.spd,n.spd);}
+ else if(d.kind==='slow'){bar('Opbremsning',.5,.5);bar('Rækkevidde',d.rng*RM[lvl]/STMAX.rng,d.rng*RM[Math.min(2,lvl+1)]/STMAX.rng);}
  else if(d.kind==='buff'){const a=BUFF[lvl],n=lvl<2?BUFF[lvl+1]:a;bar('Bonus',a/BUFF[2],n/BUFF[2]);bar('Rækkevidde',d.rng*RM[lvl]/STMAX.rng,d.rng*RM[Math.min(2,lvl+1)]/STMAX.rng);}
  else if(d.kind==='barrier'){const m=[1,1.9,3];bar('Styrke',d.hp*m[lvl]/(TT.hedge.hp*3),d.hp*m[Math.min(2,lvl+1)]/(TT.hedge.hp*3));}
  const sw=document.createElement('div');sw.className='sw';sw.textContent=d.tip;bx.appendChild(sw);card.appendChild(bx);return card;}

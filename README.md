@@ -4,17 +4,18 @@ Et tårnforsvarsspil i anden verdenskrig til mobil og browser. Forsvar hovedkvar
 
 - 11 baner fra de første slag i anden verdenskrig, alle åbne fra start: Westerplatte og Warszawa (sep. 1939), Sønderjylland (9. april 1940), Narvik, Eben-Emael, Sedan, Arras, Dunkerque, Slaget om Storbritannien, Tobruk (1941) og Kreta (1941). Hver bane har egen sværhedsgrad, eget udseende og egen bølgeliste (fx mange fly over Storbritannien og faldskærmstropper på Kreta). Man får 1–3 stjerner pr. bane efter hvor mange liv man har tilbage (≥15 = 3, ≥8 = 2) Hele banen er altid synlig på én skærm, uden scroll eller zoom
 - Terræn (skov, ruiner, sten) kan ikke bebygges
-- 10 forsvar: MG-rede, Snigskytte, Flamme, Morter, Pakkanon, Luftværn, Haubits, Stab (bonus til nabo-tårne) samt Barrikade og Pindsvin (spærringer på vejen). Alle kan opgraderes 2 gange
+- 10 forsvar: MG-rede, Snigskytte, Pigtråd, Flamme, Morter, Pakkanon, Luftværn, Haubits samt Barrikade og Pindsvin (spærringer på vejen). Alle kan opgraderes 2 gange
 - 11 fjendetyper: soldat, motorcykel, jeep, halvbælte, panserkampvogn, tungt kampvogn, faldskærmssoldat, styrtbomber, bombefly samt 2 bosser (bølge 10 og 20)
 - Fly kan kun rammes af MG-rede og Luftværn. Pansrede fjender tager lidt skade fra svage våben; Pakkanon og Haubits er bedst mod dem
 - 20 bølger, hurtig-knap (×2), pause, bedste bølge gemmes pr. bane
 
 ## Lyd
 Spillet bruger kun rigtige optagelser. Læg mp3-filer i mappen `sounds/` med disse navne:
-`mg`, `sniper`, `morter`, `pak`, `flak`, `flamme`, `haubits`, `doed`, `byg`, `liv`, `vinde`, `tabt`
+`mg`, `sniper`, `morter`, `pak`, `flak`, `flamme`, `haubits`, `pigtraad`, `doed`, `byg`, `liv`, `vinde`, `tabt`
 Mangler en fil, er der bare stille. Der er ingen syntetiske lyde.
 
 ## Versioner
+- v0.9.2: Pigtråd er tilbage; Stab er fjernet i stedet (10 forsvar)
 - v0.9.1: hele banen fylder én skærm uden scroll (alle baner er gjort lidt kortere), synlig base nederst, der blinker rødt og ryster, når en fjende kommer igennem, med livsbjælke
 - v0.9: forsimplet: Mine og Pigtråd fjernet (10 forsvar), spærringer repareres gratis efter hver bølge (reparationsknap fjernet). Nyt infokort med søjler for skade, rækkevidde og tempo (grøn del = næste opgradering) og én linje om styrke og svaghed
 - v0.8: 11 baner (var 6) baseret på de første slag 1939–41, ingen baner er længere låst, menuen kan rulles, nye baner: Westerplatte, Eben-Emael, Slaget om Storbritannien, Tobruk, Kreta
