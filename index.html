@@ -10,7 +10,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;height:100%;background:#1c2218;overflow:hidden;overscroll-behavior:none;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;color:#fff}
 #app{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-#hud{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 10px;font-weight:800;font-size:16px}
+#hud{display:flex;align-items:center;gap:8px;padding:4px 8px;font-weight:800;font-size:15px}
+#hWave{font-size:12px;opacity:.8;line-height:1.1;text-align:center;white-space:normal!important;max-width:44px}
 #hud span{white-space:nowrap}
 #stage{touch-action:none;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 canvas{display:block;width:100%;height:100%;touch-action:none}
@@ -31,10 +32,10 @@ button:disabled{opacity:.45}
 #panel.sel{display:flex;flex-wrap:wrap;gap:6px;align-content:center}
 #panel.sel .tinfo{flex:1 1 100%}
 #panel.sel button{flex:1 1 auto;padding:10px 8px;font-size:14px}
-#preview{display:flex;align-items:center;gap:6px;padding:0 10px 3px;overflow-x:auto;min-height:34px;scrollbar-width:none}
+#preview{display:flex;align-items:center;gap:5px;flex:1;min-width:0;padding:0;overflow-x:auto;scrollbar-width:none}
 #preview::-webkit-scrollbar{display:none}
 .plab{font-weight:800;font-size:13px;opacity:.85;white-space:nowrap}
-.chip{display:flex;align-items:center;gap:3px;background:rgba(255,255,255,.09);border-radius:10px;padding:1px 7px 1px 3px;font-weight:800;font-size:12px;white-space:nowrap;flex:none}
+.chip{display:flex;align-items:center;gap:3px;background:rgba(255,255,255,.09);border-radius:10px;padding:1px 6px 1px 2px;font-weight:800;font-size:11.5px;white-space:nowrap;flex:none}
 .chip.boss{border:1.5px solid #e0533f;background:rgba(224,83,63,.18)}
 .shop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px 0;font-size:10px;line-height:1.1;border:2px solid transparent;border-radius:9px}
 .shop b{font-size:19px;font-weight:400}
@@ -61,8 +62,7 @@ button:disabled{opacity:.45}
 </head>
 <body>
 <div id="app">
-  <div id="hud"><span id="hLives">🏠 20</span><span id="hGold">💰 380</span><span id="hWave">Bølge 0/20</span><button id="bMenu" style="padding:6px 10px">☰</button></div>
-  <div id="preview"></div>
+  <div id="hud"><span id="hLives">🏠 20</span><span id="hGold">💰 380</span><span id="hWave">Bølge 0/20</span><div id="preview"></div><button id="bMenu" style="padding:6px 10px">☰</button></div>
   <div id="stage"><canvas id="c"></canvas></div>
   <div id="ctrl"><button id="start">▶ Start bølge 1</button><button id="speed">⏩ ×1</button><button id="zoom" style="display:none">🔍</button><button id="pause">⏸</button></div>
   <div id="panel"></div>
@@ -71,7 +71,7 @@ button:disabled{opacity:.45}
 
 <script>
 'use strict';
-const VERSION='1.0.2';
+const VERSION='1.0.3';
 const CS=40,MAXWAVE=20,SPD=1.25,BASEH=60,LIVES0=20;let COLS=15,ROWS=22,W=600,H=880+BASEH,baseHit=0,baseAmt=0;
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const DPR=Math.min(window.devicePixelRatio||1,3);
@@ -773,10 +773,10 @@ function star(g,x,y,r,col){g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/
 function enemyIcon(ty,px){const c=document.createElement('canvas');c.width=c.height=Math.round(px*DPR);c.style.width=c.style.height=px+'px';const g=c.getContext('2d');const d=EN[ty];const sc=Math.min(1.25,px/(d.sz*1.15))*DPR;g.setTransform(sc,0,0,sc,DPR*px/2,DPR*px/2);drawEnemy(g,ty,-.35,0,.6,1);return c;}
 function renderPreview(){
  const el=$('preview');el.innerHTML='';if(!map)return;
- const lab=document.createElement('div');lab.className='plab';lab.textContent=wave>=MAXWAVE?'Sidste bølge':(waveActive?'Næste:':'Bølge '+(wave+1)+':');el.appendChild(lab);
+ const lab=document.createElement('div');lab.className='plab';lab.textContent=wave>=MAXWAVE?'Sidste':'▶';el.appendChild(lab);
  if(!upcoming)return;
  const cnt=new Map();for(const u of upcoming)cnt.set(u.ty,(cnt.get(u.ty)||0)+1);
- for(const ty of Object.keys(EN)){if(!cnt.has(ty))continue;const chip=document.createElement('div');chip.className='chip'+(ty.startsWith('boss')?' boss':'');chip.appendChild(enemyIcon(ty,26));const sp=document.createElement('span');sp.textContent='×'+cnt.get(ty);chip.appendChild(sp);el.appendChild(chip);}
+ for(const ty of Object.keys(EN)){if(!cnt.has(ty))continue;const chip=document.createElement('div');chip.className='chip'+(ty.startsWith('boss')?' boss':'');chip.appendChild(enemyIcon(ty,24));const sp=document.createElement('span');sp.textContent='×'+cnt.get(ty);chip.appendChild(sp);el.appendChild(chip);}
 }
 function drawRoutes(){
  ctx.save();ctx.lineJoin='round';

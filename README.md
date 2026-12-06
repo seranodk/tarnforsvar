@@ -15,6 +15,7 @@ Spillet bruger kun rigtige optagelser. Læg mp3-filer i mappen `sounds/` med dis
 Mangler en fil, er der bare stille. Der er ingen syntetiske lyde.
 
 ## Versioner
+- v1.0.3: toppen er samlet i én linje: liv og guld til venstre, bølgetal og kommende fjender ved siden af, så der er mere plads til banen
 - v1.0.2: banenavne er nu stednavnene med årstal på linjen under (Sedan hedder nu Frankrig, Luftkrig hedder England)
 - v1.0.1: mere sigende banenavne, med sted og år på linjen under
 - v1.0: banerne dækker nu hele krigen 1939–1945 med de største slag (Moskva, El Alamein, Stalingrad, Kursk, Normandiet, Ardennerne og Berlin er nye). Hovedmenuen er gjort kompakt i to kolonner, så alle baner er på én skærm, og kan rulles, hvis skærmen er meget lille
