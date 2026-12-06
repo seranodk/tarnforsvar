@@ -18,7 +18,7 @@ html,body{margin:0;height:100%;background:#1c2218;overflow:hidden;overscroll-beh
 #undo{display:none;position:absolute;right:8px;bottom:8px;z-index:5;background:#b5651d;padding:9px 13px;font-size:14px;box-shadow:0 2px 8px #0008}
 #stage{position:relative;touch-action:none;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 canvas{display:block;width:100%;height:100%;touch-action:none}
-#ctrl{display:flex;gap:6px;padding:5px 8px 0;margin-bottom:26px}
+#ctrl{display:flex;gap:6px;padding:5px 8px 0;margin-bottom:5px}
 button,.btn{font:inherit;border:0;border-radius:11px;color:#fff;background:#3d4a33;padding:9px 12px;font-weight:700;font-size:15px;touch-action:manipulation;text-decoration:none;text-align:center}
 button:active{filter:brightness(1.3)}
 button:disabled{opacity:.45}
@@ -95,7 +95,7 @@ button:disabled{opacity:.45}
 
 <script>
 'use strict';
-const VERSION='1.5.1';
+const VERSION='1.6';
 const CS=40,MAXWAVE=20,SPD=1.25,BASEH=40;let lives0=30;function getLives(){try{const v=+localStorage.getItem('tf2_lives');return [10,30,50].includes(v)?v:30;}catch(e){return 30;}}let COLS=15,ROWS=22,W=600,H=880+BASEH,baseHit=0,baseAmt=0;
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const DPR=Math.min(window.devicePixelRatio||1,3);
@@ -192,7 +192,8 @@ const MAPS=[
   [[15,13],[10,13],[10,19],[7,19],[7,22]],
   [[7,-1],[7,4],[12,4],[12,14],[7,14],[7,22]]]}
 ];
-for(const m of MAPS){const f=18/m.rows,R=m.rows,C=m.cols;m.paths=m.paths.map(p=>p.map(([x,y])=>[x>=C?15:x<0?-1:Math.round(x*15/C),y>=R?18:y<0?-1:Math.round(y*f)]));m.rows=18;m.cols=15;}
+function scaleMap(m,NR){const R=m.orows,C=m.ocols,f=NR/R;m.paths=m.opaths.map(p=>p.map(([x,y])=>[x>=C?15:x<0?-1:Math.round(x*15/C),y>=R?NR:y<0?-1:Math.round(y*f)]));m.rows=NR;m.cols=15;}
+for(const m of MAPS){m.orows=m.rows;m.ocols=m.cols;m.opaths=m.paths;scaleMap(m,18);}
 const ORDER=['warszawa','sedan','dunkerque','storbritannien','moskva','pearl','alamein','stalingrad','kursk','normandiet','ardennerne','berlin'];
 MAPS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 
@@ -250,6 +251,7 @@ function starCount(l){const q=l/lives0;return q>=.75?3:q>=.4?2:1;}
 function starHtml(n){return '★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';}
 
 function newGame(m){
+ {const st=$('stage'),sw=st&&st.clientWidth,sh=st&&st.clientHeight;let nr=18;if(typeof sw==='number'&&typeof sh==='number'&&sw>100&&sh>100){nr=Math.floor((sh*600/sw-BASEH)/CS);nr=Math.max(16,Math.min(26,nr));}if(m.rows!==nr)scaleMap(m,nr);}
  map=m;COLS=m.cols;ROWS=m.rows;W=COLS*CS;H=ROWS*CS+BASEH;baseHit=0;cam.x=W/2;cam.y=H/2;cam.z=minZ();pathCells=buildPathCells(m);blocked=buildBlocked();pts=m.paths.map(p=>p.map(([c,r])=>[(c+.5)*CS,(r+.5)*CS]));parts=[];scorch=[];renderTerrain();
  entries=[];for(const p of m.paths){const k=p[0][0]+','+p[0][1];if(!entries.some(e=>e.k===k)){const dx=Math.sign(p[1][0]-p[0][0]),dy=Math.sign(p[1][1]-p[0][1]);entries.push({k,c:p[0][0],r:p[0][1],dx,dy,hd:dirIdx(dx,dy)});}}
  exits=new Set(m.paths.map(p=>p[p.length-1][0]+','+p[p.length-1][1]));const ex=m.paths[0][m.paths[0].length-1];exitCell={c:ex[0],r:ex[1]};
