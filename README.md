@@ -15,6 +15,7 @@ Spillet bruger kun rigtige optagelser. Læg mp3-filer i mappen `sounds/` med dis
 Mangler en fil, er der bare stille. Der er ingen syntetiske lyde.
 
 ## Versioner
+- v1.7: lys/mørk baggrund vælges med ☯-knappen på hovedmenuen (ved siden af liv); gælder hovedmenu, hjælp og baggrunden i spillet; valget huskes
 - v1.6: kun 5 px mellem start-række og tårnmenu; banens højde (antal rækker) tilpasses skærmen, så al ledig plads bruges på banen uden at zoome eller strække
 - v1.5.1: start-bølge-rækken løftet 26 px op, så der er luft mellem den og tårnmenuen
 - v1.5: tårnmenu i layout A (ikon + pris øverst, navn nederst) og lavere, så start-knappen er fri; antal liv (10/30/50) vælges på hovedmenuen øverst til højre, og sværhedsgrad ligger i banernes design og bølgerne (nemme baner har svagere fjender); hjælpen kan scrolles med fast Luk-knap
