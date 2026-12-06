@@ -15,6 +15,8 @@ Spillet bruger kun rigtige optagelser. Læg mp3-filer i mappen `sounds/` med dis
 Mangler en fil, er der bare stille. Der er ingen syntetiske lyde.
 
 ## Versioner
+- v1.8.1: banen låst til fuld bredde; tårnmenuen vokser lidt på høje skærme; layout genberegnes ved drejning
+- v1.8: lys baggrund er standard; designet til iPhone 14–17: banen er altid 15 felter bred og fylder hele bredden uden scroll og har 18 rækker (16–17 hvis skærmen er meget lav, så bredden holdes); på iPad og computer er alt blot større
 - v1.7: lys/mørk baggrund vælges med ☯-knappen på hovedmenuen (ved siden af liv); gælder hovedmenu, hjælp og baggrunden i spillet; valget huskes
 - v1.6: kun 5 px mellem start-række og tårnmenu; banens højde (antal rækker) tilpasses skærmen, så al ledig plads bruges på banen uden at zoome eller strække
 - v1.5.1: start-bølge-rækken løftet 26 px op, så der er luft mellem den og tårnmenuen
