@@ -61,6 +61,7 @@ button:disabled{opacity:.45}
 #mgrid .map small{font-size:10.5px;margin-top:1px}
 #mgrid .map .stars{margin-left:0;display:block;font-size:12px;letter-spacing:0;margin-top:1px}
 #mgrid .map .em{font-size:30px;width:54px;height:54px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;box-shadow:inset 0 0 0 3px var(--dc),0 2px 5px #0006;text-shadow:0 2px 3px #0006}
+#mresume{width:min(440px,100%);background:#b5651d;font-size:15px;padding:10px;flex:none}
 #mgrid .map{--dc:#69c06a;border-left:6px solid var(--dc)}
 #mgrid .map.d1{--dc:#f0c040}
 #mgrid .map.d2{--dc:#e5604a}
@@ -110,7 +111,7 @@ html.light #ov.lt #mtop #back{background:#51603f}
 
 <script>
 'use strict';
-const VERSION='1.8.1';
+const VERSION='1.9';
 const CS=40,MAXWAVE=20,SPD=1.25,BASEH=40;let lives0=30;function getLives(){try{const v=+localStorage.getItem('tf2_lives');return [10,30,50].includes(v)?v:30;}catch(e){return 30;}}let COLS=15,ROWS=22,W=600,H=880+BASEH,baseHit=0,baseAmt=0;
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const DPR=Math.min(window.devicePixelRatio||1,3);
@@ -266,13 +267,22 @@ function unlocked(m){return true;}
 function starCount(l){const q=l/lives0;return q>=.75?3:q>=.4?2:1;}
 function starHtml(n){return '★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';}
 
-function newGame(m){
- {const st=$('stage'),sw=st&&st.clientWidth;let nr=18;if(typeof sw==='number'&&sw>100){const sh=layout();if(typeof sh==='number'&&sh>100)nr=sw<=520?Math.max(16,Math.min(18,Math.floor((sh*600/sw-BASEH)/CS))):18;}if(m.rows!==nr)scaleMap(m,nr);}
+/* ---------- Gem/fortsæt ---------- */
+const SAVEKEY='tf2_save';let saveT=1;
+function getSave(){try{const v=JSON.parse(localStorage.getItem(SAVEKEY));return v&&v.id&&v.towers?v:null;}catch(e){return null;}}
+function clearSave(){try{localStorage.removeItem(SAVEKEY);}catch(e){}}
+function saveGame(){if(!map||state!=='play'||waveActive||(wave===0&&!towers.length))return;
+ try{localStorage.setItem(SAVEKEY,JSON.stringify({id:map.id,rows:ROWS,wave,gold:Math.floor(gold),lives,l0:lives0,towers:towers.filter(t=>!t.dead).map(t=>({c:t.c,r:t.r,k:t.k,lvl:t.lvl,spent:t.spent,kills:t.kills||0,vet:t.vet||0,prio:t.prio||'first',hp:t.hp,maxhp:t.maxhp}))}));}catch(e){}}
+function resumeGame(){const sv=getSave();if(!sv)return;const m=MAPS.find(x=>x.id===sv.id);if(!m){clearSave();return;}newGame(m,sv);}
+function newGame(m,sv){
+ {const st=$('stage'),sw=st&&st.clientWidth;let nr=18;if(typeof sw==='number'&&sw>100){const sh=layout();if(typeof sh==='number'&&sh>100)nr=sw<=520?Math.max(16,Math.min(18,Math.floor((sh*600/sw-BASEH)/CS))):18;}if(sv&&sv.rows)nr=sv.rows;if(m.rows!==nr)scaleMap(m,nr);}
  map=m;COLS=m.cols;ROWS=m.rows;W=COLS*CS;H=ROWS*CS+BASEH;layout();baseHit=0;cam.x=W/2;cam.y=H/2;cam.z=minZ();pathCells=buildPathCells(m);blocked=buildBlocked();pts=m.paths.map(p=>p.map(([c,r])=>[(c+.5)*CS,(r+.5)*CS]));parts=[];scorch=[];renderTerrain();
  entries=[];for(const p of m.paths){const k=p[0][0]+','+p[0][1];if(!entries.some(e=>e.k===k)){const dx=Math.sign(p[1][0]-p[0][0]),dy=Math.sign(p[1][1]-p[0][1]);entries.push({k,c:p[0][0],r:p[0][1],dx,dy,hd:dirIdx(dx,dy)});}}
  exits=new Set(m.paths.map(p=>p[p.length-1][0]+','+p[p.length-1][1]));const ex=m.paths[0][m.paths[0].length-1];exitCell={c:ex[0],r:ex[1]};
  towers=[];enemies=[];shots=[];fx=[];gold=m.gold||380;lives0=getLives();lives=lives0;wave=0;spawnList=[];spawnT=0;hpm=1;waveActive=false;speed=1;paused=false;sel=null;shop=null;hov=null;spawnIdx=0;time=0;
- recalcField();fieldT=.5;upcoming=makeWave(1);
+ if(sv){gold=sv.gold;lives0=sv.l0||lives0;lives=sv.lives;wave=sv.wave;
+  towers=sv.towers.filter(t=>TT[t.k]&&t.c>=0&&t.c<COLS&&t.r>=0&&t.r<ROWS).map(t=>({c:t.c,r:t.r,x:(t.c+.5)*CS,y:(t.r+.5)*CS,k:t.k,lvl:t.lvl,cd:0,spent:t.spent,ang:-Math.PI/2,rec:0,kills:t.kills,vet:t.vet,prio:t.prio,hp:t.hp,maxhp:t.maxhp,shake:0,sparkT:0}));fieldDirty=true;}
+ recalcField();fieldT=.5;upcoming=sv&&wave>0?(wave<MAXWAVE?makeWave(wave+1):null):makeWave(1);
  state='play';hideOv();hud();setPanel();updStart();fit();$('pause').textContent='⏸';$('speed').textContent='⏩ ×1';
 }
 
@@ -288,6 +298,7 @@ function makeWave(n){
 }
 function startWave(){
  if(state!=='play'||spawnList.length||wave>=MAXWAVE)return;
+ saveGame();
  wave++;spawnList=upcoming||makeWave(wave);upcoming=wave<MAXWAVE?makeWave(wave+1):null;hpm=Math.pow(1.075,wave-1)*(map.hpk||1);waveActive=true;spawnT=0;hud();updStart();
 }
 
@@ -383,6 +394,7 @@ function update(dt){
  enemies=enemies.filter(e=>!e.counted);
  for(const f of fx){f.t-=dt;if(f.k==='boom'&&!f.pp){f.pp=true;onBoom(f);}}fx=fx.filter(f=>f.t>0);updParts(dt);
  hud();
+ saveT-=dt;if(saveT<=0){saveT=1;if(!waveActive&&state==='play')saveGame();}
  if(waveActive&&!spawnList.length&&!enemies.length){waveActive=false;
   if(wave>=MAXWAVE){end(true);return;}
   for(const t of towers)if(TT[t.k].kind==='barrier'&&t.hp<t.maxhp){t.hp=t.maxhp;fieldDirty=true;}
@@ -392,7 +404,7 @@ function update(dt){
 
 /* ---------- Slut ---------- */
 function end(win){
- state='over';saveBest(map.id,win?MAXWAVE:wave);play(win?'vinde':'tabt');
+ state='over';clearSave();saveBest(map.id,win?MAXWAVE:wave);play(win?'vinde':'tabt');
  const st=win?starCount(lives):0;if(win)saveStars(map.id,st);
  const nx=win&&MAPS[MAPS.indexOf(map)+1];
  showOv(`<h1>${win?'🏆 Sejr!':'💀 Hovedkvarteret faldt'}</h1>${win?`<div style="font-size:40px;color:#f4c430;letter-spacing:4px" class="stars">${starHtml(st)}</div>`:''}<p>${win?'Du holdt stand i alle '+MAXWAVE+' bølger med '+lives+' liv tilbage.':'Du nåede bølge '+wave+' af '+MAXWAVE+'.'}</p>
@@ -987,9 +999,9 @@ applyTheme();
 function hideOv(){$('ov').style.display='none';}
 function showMenu(){
  state='menu';map=null;
- showOv(`<div id="mtop"><button id="mhelp" class="btn">❓ Hjælp</button><a id="back" class="btn" href="https://seranodk.github.io/">Spillehallen</a><button id="mtheme" class="btn" title="Lys/mørk">☯</button><button id="mlives" class="btn">❤ ${getLives()} liv</button></div><h1>🎖️ Tårnforsvar</h1><p>Anden verdenskrig 1939–1945: de største slag.<br>Vælg en bane:</p><div id="mgrid">`+
+ showOv(`<div id="mtop"><button id="mhelp" class="btn">❓ Hjælp</button><a id="back" class="btn" href="https://seranodk.github.io/">Spillehallen</a><button id="mtheme" class="btn" title="Lys/mørk">☯</button><button id="mlives" class="btn">❤ ${getLives()} liv</button></div><h1>🎖️ Tårnforsvar</h1><p>Anden verdenskrig 1939–1945: de største slag.<br>Vælg en bane:</p>${(()=>{const sv=getSave(),m=sv&&MAPS.find(x=>x.id===sv.id);return m?`<button id="mresume" class="btn">▶ Fortsæt: ${m.name} · bølge ${sv.wave+1} af ${MAXWAVE}</button>`:''})()}<div id="mgrid">`+
  MAPS.map((m,i)=>{const th=m.theme||{g:['#74804c'],p:['#a58a63']};return `<button class="btn map d${m.diff==='Nem'?0:m.diff==='Middel'?1:2}" data-i="${i}"><span class="em" style="background:linear-gradient(145deg,${th.g[0]},${th.p[0]})">${m.emoji}</span><span style="min-width:0"><b>${m.name}</b><small>${m.when}</small><span class="stars">${starHtml(starsOf(m.id))}</span><span class="dpill">${m.diff}</span></span></button>`}).join('')+`</div><div id="ver">v${VERSION}</div>`,'menu');
- $('mhelp').onclick=showHelp;$('mtheme').onclick=()=>{try{localStorage.setItem('tf2_theme',isLight()?'dark':'light')}catch(e){}applyTheme();showMenu();};$('mlives').onclick=()=>{const c=getLives(),n=c===30?50:c===50?10:30;try{localStorage.setItem('tf2_lives',n)}catch(e){}$('mlives').textContent='❤ '+n+' liv';};
+ if($('mresume'))$('mresume').onclick=resumeGame;$('mhelp').onclick=showHelp;$('mtheme').onclick=()=>{try{localStorage.setItem('tf2_theme',isLight()?'dark':'light')}catch(e){}applyTheme();showMenu();};$('mlives').onclick=()=>{const c=getLives(),n=c===30?50:c===50?10:30;try{localStorage.setItem('tf2_lives',n)}catch(e){}$('mlives').textContent='❤ '+n+' liv';};
  document.querySelectorAll('#ov .map[data-i]').forEach(b=>b.onclick=()=>newGame(MAPS[+b.dataset.i]));
 }
 
