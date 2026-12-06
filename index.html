@@ -9,8 +9,8 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;height:100%;background:#1c2218;overflow:hidden;overscroll-behavior:none;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;color:#fff}
-#app{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-#hud{display:flex;align-items:center;gap:8px;padding:4px 8px;font-weight:800;font-size:15px}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;padding:max(0px,calc(env(safe-area-inset-top) - 14px)) 0 max(0px,calc(env(safe-area-inset-bottom) - 12px))}
+#hud{display:flex;align-items:center;gap:8px;padding:2px 8px 3px;font-weight:800;font-size:15px}
 #hWave{font-size:12px;opacity:.8;line-height:1.1;text-align:center;white-space:normal!important;max-width:44px}
 #hud span{white-space:nowrap}
 #undo{display:none;position:absolute;right:8px;bottom:8px;z-index:5;background:#b5651d;padding:9px 13px;font-size:14px;box-shadow:0 2px 8px #0008}
@@ -72,13 +72,13 @@ button:disabled{opacity:.45}
 
 <script>
 'use strict';
-const VERSION='1.1';
-const CS=40,MAXWAVE=20,SPD=1.25,BASEH=60,LIVES0=20;let COLS=15,ROWS=22,W=600,H=880+BASEH,baseHit=0,baseAmt=0;
+const VERSION='1.1.1';
+const CS=40,MAXWAVE=20,SPD=1.25,BASEH=40,LIVES0=20;let COLS=15,ROWS=22,W=600,H=880+BASEH,baseHit=0,baseAmt=0;
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const DPR=Math.min(window.devicePixelRatio||1,3);
 let cw=360,ch=520;const cam={x:300,y:0,z:.75};
-function minZ(){return cw/W;}
-function clampCam(){cam.z=minZ();cam.x=W/2;const vh=ch/cam.z;cam.y=vh>=H?H/2:Math.min(H-vh/2,Math.max(vh/2,cam.y));}
+function minZ(){return Math.min(cw/W,ch/H);}
+function clampCam(){cam.z=minZ();cam.x=W/2;cam.y=H/2;}
 function fit(){const st=document.getElementById('stage');cw=Math.max(100,st.clientWidth);ch=Math.max(100,st.clientHeight);cv.width=Math.round(cw*DPR);cv.height=Math.round(ch*DPR);cv.style.width=cw+'px';cv.style.height=ch+'px';clampCam();}
 window.addEventListener('resize',fit);
 
@@ -220,7 +220,7 @@ function starCount(l){return l>=15?3:l>=8?2:1;}
 function starHtml(n){return '★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';}
 
 function newGame(m){
- map=m;COLS=m.cols;ROWS=m.rows;W=COLS*CS;H=ROWS*CS+BASEH;baseHit=0;cam.x=W/2;cam.y=H;cam.z=minZ();pathCells=buildPathCells(m);blocked=buildBlocked();pts=m.paths.map(p=>p.map(([c,r])=>[(c+.5)*CS,(r+.5)*CS]));
+ map=m;COLS=m.cols;ROWS=m.rows;W=COLS*CS;H=ROWS*CS+BASEH;baseHit=0;cam.x=W/2;cam.y=H/2;cam.z=minZ();pathCells=buildPathCells(m);blocked=buildBlocked();pts=m.paths.map(p=>p.map(([c,r])=>[(c+.5)*CS,(r+.5)*CS]));
  entries=[];for(const p of m.paths){const k=p[0][0]+','+p[0][1];if(!entries.some(e=>e.k===k)){const dx=Math.sign(p[1][0]-p[0][0]),dy=Math.sign(p[1][1]-p[0][1]);entries.push({k,c:p[0][0],r:p[0][1],dx,dy,hd:dirIdx(dx,dy)});}}
  exits=new Set(m.paths.map(p=>p[p.length-1][0]+','+p[p.length-1][1]));const ex=m.paths[0][m.paths[0].length-1];exitCell={c:ex[0],r:ex[1]};
  towers=[];enemies=[];shots=[];fx=[];gold=m.gold||380;lives=20;wave=0;spawnList=[];spawnT=0;hpm=1;waveActive=false;speed=1;paused=false;sel=null;shop=null;hov=null;spawnIdx=0;time=0;
@@ -754,7 +754,7 @@ function drawBase(){
  ctx.fillStyle='#4a4a3c';ctx.fillRect(-6,y0,W+12,BASEH+6);ctx.fillStyle='#3c3c30';for(let i=0;i<COLS*2;i++)if(i%2)ctx.fillRect(i*CS/2,y0+14,CS/2,BASEH-14);
  ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(-6,y0,W+12,5);
  for(let i=0;i<COLS*2;i++){const x=i*CS/2;if(Math.abs(x+CS/4-hx)<CS*1.3)continue;ctx.fillStyle=i%2?'#c9ad72':'#b89a5c';rr(ctx,x+1,y0+3,CS/2-2,15,6);ctx.fill();ctx.strokeStyle='#5d4a26';ctx.lineWidth=1;ctx.stroke();}
- ctx.save();ctx.translate(hx,y0+BASEH*.46);ctx.scale(.72,.72);
+ ctx.save();ctx.translate(hx,y0+BASEH*.5);ctx.scale(.62,.62);
  ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(3,10,50,24,0,0,7);ctx.fill();
  ctx.fillStyle='#8b8a74';rr(ctx,-42,-22,84,40,5);ctx.fill();ctx.strokeStyle='#2f2f26';ctx.lineWidth=2;ctx.stroke();
  ctx.fillStyle='#6a6a58';rr(ctx,-42,-22,84,13,5);ctx.fill();

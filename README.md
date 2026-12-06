@@ -2,7 +2,7 @@
 
 Et tårnforsvarsspil i anden verdenskrig til mobil og browser. Forsvar hovedkvarteret mod bølger af soldater, køretøjer, kampvogne og fly.
 
-- 11 baner fra de største slag i anden verdenskrig 1939–1945, alle åbne fra start: Warszawa (1939), Frankrig (1940), Dunkerque (1940), England (1940), Moskva (1941), El Alamein (1942), Stalingrad (1942–43), Kursk (1943), Normandiet (1944), Ardennerne (1944) og Berlin (1945). Hver bane har egen sværhedsgrad, eget udseende og egen bølgeliste (fx mange fly over Storbritannien og tunge kampvogne ved Kursk). Man får 1–3 stjerner pr. bane efter hvor mange liv man har tilbage (≥15 = 3, ≥8 = 2) Alle baner er lige store (15×18 felter) med samme feltstørrelse. Træk lidt op/ned for at se hele banen, aldrig til siden
+- 11 baner fra de største slag i anden verdenskrig 1939–1945, alle åbne fra start: Warszawa (1939), Frankrig (1940), Dunkerque (1940), England (1940), Moskva (1941), El Alamein (1942), Stalingrad (1942–43), Kursk (1943), Normandiet (1944), Ardennerne (1944) og Berlin (1945). Hver bane har egen sværhedsgrad, eget udseende og egen bølgeliste (fx mange fly over Storbritannien og tunge kampvogne ved Kursk). Man får 1–3 stjerner pr. bane efter hvor mange liv man har tilbage (≥15 = 3, ≥8 = 2) Alle baner er lige store (15×18 felter), og hele banen er altid synlig uden scroll
 - Terræn (skov, ruiner, sten) kan ikke bebygges
 - 10 forsvar: MG-rede, Snigskytte, Pigtråd, Flamme, Morter, Pakkanon, Luftværn, Haubits samt Barrikade og Pindsvin (spærringer på vejen). Alle kan opgraderes 2 gange
 - 11 fjendetyper: soldat, motorcykel, jeep, halvbælte, panserkampvogn, tungt kampvogn, faldskærmssoldat, styrtbomber, bombefly samt 2 bosser (bølge 10 og 20)
@@ -15,6 +15,7 @@ Spillet bruger kun rigtige optagelser. Læg mp3-filer i mappen `sounds/` med dis
 Mangler en fil, er der bare stille. Der er ingen syntetiske lyde.
 
 ## Versioner
+- v1.1.1: ingen scroll på banen (hele banen altid synlig), topbaren er rykket op, og basen i bunden er gjort smallere
 - v1.1: træk et forsvar fra menuen ned på banen (rækkevidde og styrke vises under trækket, grøn/rød felt), Fortryd-knap efter køb (6 sek., fuld refusion), tydeligere markering af valgt tårn, liv vises som xx/20 øverst og basens tekst og bjælke er fjernet
 - v1.0.3: toppen er samlet i én linje: liv og guld til venstre, bølgetal og kommende fjender ved siden af, så der er mere plads til banen
 - v1.0.2: banenavne er nu stednavnene med årstal på linjen under (Sedan hedder nu Frankrig, Luftkrig hedder England)
