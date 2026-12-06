@@ -2,13 +2,12 @@
 
 Et tårnforsvarsspil i anden verdenskrig til mobil og browser. Forsvar hovedkvarteret mod bølger af soldater, køretøjer, kampvogne og fly.
 
-- 6 store baner med forgreninger og flere indgange: Landevejen, Ardennerne, Vejkrydset, Normandiet (strand, mange fly), Ruinbyen (gadenet, perfekt til spærringer) og Vinteroffensiven (sne, flere kampvogne). Kampagne: klar en bane for at låse den næste op, og få 1–3 stjerner efter hvor mange liv du har tilbage (≥15 = 3, ≥8 = 2) Træk for at flytte kortet, knib for at zoome, 🔍 skifter mellem oversigt og nærbillede
+- 6 store baner med forgreninger og flere indgange: Landevejen, Ardennerne, Vejkrydset, Normandiet (strand, mange fly), Ruinbyen (gadenet, perfekt til spærringer) og Vinteroffensiven (sne, flere kampvogne). Kampagne: klar en bane for at låse den næste op, og få 1–3 stjerner efter hvor mange liv du har tilbage (≥15 = 3, ≥8 = 2) Træk op/ned for at flytte kortet (aldrig til siden)
 - Terræn (skov, ruiner, sten) kan ikke bebygges
 - 12 forsvar: MG-rede, Snigskytte, Mine, Pigtråd, Flamme, Morter, Pakkanon, Luftværn, Haubits, Stab (bonus til nabo-tårne) samt Barrikade og Pindsvin (spærringer på vejen). Alle kan opgraderes 2 gange
 - 11 fjendetyper: soldat, motorcykel, jeep, halvbælte, panserkampvogn, tungt kampvogn, faldskærmssoldat, styrtbomber, bombefly samt 2 bosser (bølge 10 og 20)
 - Fly kan kun rammes af MG-rede og Luftværn. Pansrede fjender tager lidt skade fra svage våben; Pakkanon og Haubits er bedst mod dem
 - 20 bølger, hurtig-knap (×2), pause, bedste bølge gemmes pr. bane
-- Zoom er slået fra på telefon
 
 ## Lyd
 Spillet bruger kun rigtige optagelser. Læg mp3-filer i mappen `sounds/` med disse navne:
@@ -16,6 +15,7 @@ Spillet bruger kun rigtige optagelser. Læg mp3-filer i mappen `sounds/` med dis
 Mangler en fil, er der bare stille. Der er ingen syntetiske lyde.
 
 ## Versioner
+- v0.7.1: banen fylder altid hele skærmbredden (ingen scroll til siden, kun op/ned), zoom fjernet. Sælg, Start forfra og Menu kræver nu en ekstra bekræftelse
 - v0.7: tre nye baner (Normandiet, Ruinbyen, Vinteroffensiven) med eget udseende og egne bølgelister, kampagne med oplåsning og stjerner (1–3) pr. bane, knap til næste bane efter sejr, menuen kan rulle
 - v0.6: (1) Bølge-oversigt: se hvilke fjender der kommer i næste bølge, og hvor mange der kommer fra hver indgang. (2) Veteran-tårne: tårne får stjerner for drab (8/25/60) og skyder hårdere, og man vælger mål: Forreste, Stærkeste, Hurtigste eller Svageste. (3) Spærringer på vejen: Barrikade og Pindsvin. Fjenderne finder selv den billigste vej, så spærringer kan lede dem på omvej. Hvis der ingen omvej er, skyder de spærringen i stykker. Spærringer kan repareres og opgraderes. Gul stiplet linje viser fjendens rute, når man bygger spærringer
 - v0.5: kortet er ca. 3× større med kamera (træk/knib/zoom), forgrenede ruter med flere indgange, hovedkvarter og indgangsmarkører, terræn der blokerer bygning

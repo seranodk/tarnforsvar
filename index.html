@@ -49,20 +49,20 @@ button:disabled{opacity:.45}
   <div id="hud"><span id="hLives">🏠 20</span><span id="hGold">💰 380</span><span id="hWave">Bølge 0/20</span><button id="bMenu" style="padding:6px 10px">☰</button></div>
   <div id="preview"></div>
   <div id="stage"><canvas id="c"></canvas></div>
-  <div id="ctrl"><button id="start">▶ Start bølge 1</button><button id="speed">⏩ ×1</button><button id="zoom">🔍</button><button id="pause">⏸</button></div>
+  <div id="ctrl"><button id="start">▶ Start bølge 1</button><button id="speed">⏩ ×1</button><button id="zoom" style="display:none">🔍</button><button id="pause">⏸</button></div>
   <div id="panel"></div>
 </div>
 <div id="ov"></div>
 
 <script>
 'use strict';
-const VERSION='0.7';
+const VERSION='0.7.1';
 const CS=40,MAXWAVE=20,SPD=1.25;let COLS=15,ROWS=22,W=600,H=880;
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const DPR=Math.min(window.devicePixelRatio||1,3);
 let cw=360,ch=520;const cam={x:300,y:0,z:.75};
-function minZ(){return Math.min(cw/W,ch/H);}
-function clampCam(){cam.z=Math.min(1.8,Math.max(minZ(),cam.z));const vw=cw/cam.z,vh=ch/cam.z;cam.x=vw>=W?W/2:Math.min(W-vw/2,Math.max(vw/2,cam.x));cam.y=vh>=H?H/2:Math.min(H-vh/2,Math.max(vh/2,cam.y));}
+function minZ(){return cw/W;}
+function clampCam(){cam.z=minZ();const vh=ch/cam.z;cam.x=W/2;cam.y=vh>=H?H/2:Math.min(H-vh/2,Math.max(vh/2,cam.y));}
 function fit(){const st=document.getElementById('stage');cw=Math.max(100,st.clientWidth);ch=Math.max(100,st.clientHeight);cv.width=Math.round(cw*DPR);cv.height=Math.round(ch*DPR);cv.style.width=cw+'px';cv.style.height=ch+'px';clampCam();}
 window.addEventListener('resize',fit);
 
@@ -166,7 +166,7 @@ function starCount(l){return l>=15?3:l>=8?2:1;}
 function starHtml(n){return '★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';}
 
 function newGame(m){
- map=m;COLS=m.cols;ROWS=m.rows;W=COLS*CS;H=ROWS*CS;cam.x=W/2;cam.y=0;cam.z=.75;pathCells=buildPathCells(m);blocked=buildBlocked();pts=m.paths.map(p=>p.map(([c,r])=>[(c+.5)*CS,(r+.5)*CS]));
+ map=m;COLS=m.cols;ROWS=m.rows;W=COLS*CS;H=ROWS*CS;cam.x=W/2;cam.y=0;cam.z=cw/W;pathCells=buildPathCells(m);blocked=buildBlocked();pts=m.paths.map(p=>p.map(([c,r])=>[(c+.5)*CS,(r+.5)*CS]));
  entries=[];for(const p of m.paths){const k=p[0][0]+','+p[0][1];if(!entries.some(e=>e.k===k)){const dx=Math.sign(p[1][0]-p[0][0]),dy=Math.sign(p[1][1]-p[0][1]);entries.push({k,c:p[0][0],r:p[0][1],dx,dy,hd:dirIdx(dx,dy)});}}
  exits=new Set(m.paths.map(p=>p[p.length-1][0]+','+p[p.length-1][1]));const ex=m.paths[0][m.paths[0].length-1];exitCell={c:ex[0],r:ex[1]};
  towers=[];enemies=[];shots=[];fx=[];gold=m.gold||380;lives=20;wave=0;spawnList=[];spawnT=0;hpm=1;waveActive=false;speed=1;paused=false;sel=null;shop='mg';hov=null;spawnIdx=0;time=0;
@@ -773,7 +773,7 @@ function setPanel(){
   if(d.kind==='shoot'){const b=document.createElement('button');b.textContent='🎯 '+PRIONAME[sel.prio||'first'];b.onclick=()=>{const cur=PRIO.indexOf(sel.prio||'first');sel.prio=PRIO[(cur+1)%PRIO.length];setPanel();};p.appendChild(b);}
   if(d.kind==='barrier'){const cost=Math.ceil((1-sel.hp/sel.maxhp)*d.cost*.8);const b=document.createElement('button');b.id='rep';b.textContent=cost>0?'🔧 '+cost+'💰':'🔧 Intakt';b.disabled=cost<=0||gold<cost;b.onclick=()=>{if(gold>=cost&&cost>0){gold-=cost;sel.hp=sel.maxhp;fieldDirty=true;play('byg');hud();setPanel();}};p.appendChild(b);}
   if(sel.lvl<2){const b=document.createElement('button');b.id='upg';b.textContent='⬆ '+up+'💰';b.disabled=gold<up;b.onclick=()=>{const u=upCost(sel);if(gold>=u){gold-=u;sel.spent+=u;sel.lvl++;if(d.kind==='barrier'){sel.maxhp=maxHp(sel);sel.hp=sel.maxhp;fieldDirty=true;}play('byg');hud();setPanel();}};p.appendChild(b);}
-  const s=document.createElement('button');s.textContent='Sælg +'+sell;s.onclick=()=>{towers=towers.filter(t=>t!==sel);gold+=sell;sel=null;fieldDirty=true;hud();setPanel();};p.appendChild(s);
+  const s=document.createElement('button');s.textContent='Sælg +'+sell;let armed=false,tm=0;s.onclick=()=>{if(!armed){armed=true;s.textContent='Er du sikker? Sælg +'+sell;s.style.background='#a23a2a';tm=setTimeout(()=>{armed=false;s.textContent='Sælg +'+sell;s.style.background='';},3000);return;}clearTimeout(tm);towers=towers.filter(t=>t!==sel);gold+=sell;sel=null;fieldDirty=true;hud();setPanel();};p.appendChild(s);
   const x=document.createElement('button');x.textContent='✖';x.style.flex='0 0 auto';x.onclick=()=>{sel=null;setPanel();};p.appendChild(x);
  }else{
   for(const k in TT){const d=TT[k];const b=document.createElement('button');b.className='shop'+(shop===k?' sel':'')+(gold<d.cost?' no':'');b.dataset.k=k;
@@ -823,10 +823,10 @@ function tapAt(e){
 }
 $('start').onclick=startWave;
 $('speed').onclick=()=>{speed=speed===1?2:1;$('speed').textContent='⏩ ×'+speed;};
-$('zoom').onclick=()=>{if(!map)return;cam.z=cam.z>minZ()*1.2?minZ():1.15;clampCam();};
+$('zoom').style.display='none';
 $('pause').onclick=()=>{if(state!=='play')return;paused=!paused;$('pause').textContent=paused?'▶':'⏸';};
 $('bMenu').onclick=()=>{if(state==='play'){paused=true;$('pause').textContent='▶';showOv(`<h1>Pause</h1><button class="btn map" id="cont" style="justify-content:center">Fortsæt</button><button class="btn map" id="rest" style="justify-content:center">Start forfra</button><button class="btn map" id="tomenu" style="justify-content:center">Menu</button>`);
- $('cont').onclick=()=>{paused=false;$('pause').textContent='⏸';hideOv();};$('rest').onclick=()=>newGame(map);$('tomenu').onclick=showMenu;}};
+ $('cont').onclick=()=>{paused=false;$('pause').textContent='⏸';hideOv();};const cf=(id,txt,fn)=>{const b=$(id),o=b.textContent;let a=false,tm=0;b.onclick=()=>{if(!a){a=true;b.textContent='Er du sikker? '+txt;b.style.background='#a23a2a';tm=setTimeout(()=>{a=false;b.textContent=o;b.style.background='';},3000);return;}clearTimeout(tm);fn();};};cf('rest','Start forfra',()=>newGame(map));cf('tomenu','Til menu',showMenu);}};
 ['gesturestart','gesturechange','gestureend','dblclick','contextmenu'].forEach(n=>document.addEventListener(n,e=>e.preventDefault()));
 document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 
