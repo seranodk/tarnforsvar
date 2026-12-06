@@ -2,7 +2,7 @@
 
 Et tårnforsvarsspil i anden verdenskrig til mobil og browser. Forsvar hovedkvarteret mod bølger af soldater, køretøjer, kampvogne og fly.
 
-- 11 baner fra de første slag i anden verdenskrig, alle åbne fra start: Westerplatte og Warszawa (sep. 1939), Sønderjylland (9. april 1940), Narvik, Eben-Emael, Sedan, Arras, Dunkerque, Slaget om Storbritannien, Tobruk (1941) og Kreta (1941). Hver bane har egen sværhedsgrad, eget udseende og egen bølgeliste (fx mange fly over Storbritannien og faldskærmstropper på Kreta). Man får 1–3 stjerner pr. bane efter hvor mange liv man har tilbage (≥15 = 3, ≥8 = 2) Hele banen er altid synlig på én skærm, uden scroll eller zoom
+- 11 baner fra de første slag i anden verdenskrig, alle åbne fra start: Westerplatte og Warszawa (sep. 1939), Sønderjylland (9. april 1940), Narvik, Eben-Emael, Sedan, Arras, Dunkerque, Slaget om Storbritannien, Tobruk (1941) og Kreta (1941). Hver bane har egen sværhedsgrad, eget udseende og egen bølgeliste (fx mange fly over Storbritannien og faldskærmstropper på Kreta). Man får 1–3 stjerner pr. bane efter hvor mange liv man har tilbage (≥15 = 3, ≥8 = 2) Alle baner er lige store (15×18 felter) med samme feltstørrelse. Træk lidt op/ned for at se hele banen, aldrig til siden
 - Terræn (skov, ruiner, sten) kan ikke bebygges
 - 10 forsvar: MG-rede, Snigskytte, Pigtråd, Flamme, Morter, Pakkanon, Luftværn, Haubits samt Barrikade og Pindsvin (spærringer på vejen). Alle kan opgraderes 2 gange
 - 11 fjendetyper: soldat, motorcykel, jeep, halvbælte, panserkampvogn, tungt kampvogn, faldskærmssoldat, styrtbomber, bombefly samt 2 bosser (bølge 10 og 20)
@@ -15,6 +15,7 @@ Spillet bruger kun rigtige optagelser. Læg mp3-filer i mappen `sounds/` med dis
 Mangler en fil, er der bare stille. Der er ingen syntetiske lyde.
 
 ## Versioner
+- v0.9.3: alle baner har samme feltstørrelse (15 felter i bredden, aldrig sidescroll), og man kan trække lidt op/ned. Tobruk og Dunkerque er gjort smallere
 - v0.9.2: Pigtråd er tilbage; Stab er fjernet i stedet (10 forsvar)
 - v0.9.1: hele banen fylder én skærm uden scroll (alle baner er gjort lidt kortere), synlig base nederst, der blinker rødt og ryster, når en fjende kommer igennem, med livsbjælke
 - v0.9: forsimplet: Mine og Pigtråd fjernet (10 forsvar), spærringer repareres gratis efter hver bølge (reparationsknap fjernet). Nyt infokort med søjler for skade, rækkevidde og tempo (grøn del = næste opgradering) og én linje om styrke og svaghed
