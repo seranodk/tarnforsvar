@@ -15,6 +15,7 @@ Spillet bruger kun rigtige optagelser. Læg mp3-filer i mappen `sounds/` med dis
 Mangler en fil, er der bare stille. Der er ingen syntetiske lyde.
 
 ## Versioner
+- v1.10.1: liv i banen: svævende skyggerne fra skyer, snefald (Moskva, Ardennerne), sandfog (El Alamein), røg fra ruiner (Stalingrad, Berlin); Fortsæt-knappen er gjort robust mod fejl
 - v1.10: grafik: terrænet tegnes i enhedens fulde opløsning (skarpere på iPhone/iPad/computer), fjender vibrerer/vipper og efterlader udstødning og støvspor, tårne drejer blødt mod målet, popper op med støv når de bygges og får et glimt ved opgradering
 - v1.9: gem/fortsæt: spillet gemmes automatisk mellem bølgerne (og når en bølge startes); hovedmenuen viser en Fortsæt-knap med bane og bølge; gemningen slettes ved sejr/nederlag
 - v1.8.1: banen låst til fuld bredde; tårnmenuen vokser lidt på høje skærme; layout genberegnes ved drejning
