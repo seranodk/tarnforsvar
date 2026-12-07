@@ -50,3 +50,8 @@ Mangler en fil, er der bare stille. Der er ingen syntetiske lyde.
 - v0.3: helt ny grafik på alle 10 forsvar: detaljeret kunst, drejer mod målet, rekyl og mundingsild, synlige opgraderinger (sandsække, flere løb, camo-net, rang-vinkler)
 - v0.2: anden verdenskrig-tema, 10 forsvar (var 4), 11 fjender (var 5) inkl. fly og pansring
 - v0.1: første version (middelalder)
+
+### v1.11.0
+- Tårne: rekyl, tomme hylstre, løbsrøg ved hurtig skydning, vimpel (opgraderet) og guldring (højeste niveau)
+- Fjender: soldater vugger, kraftigere hvid blink ved træf
+- Ødelæggelser: vragdele, brændende vrag, kratere med kant, to-trins eksplosion med trykbølge
